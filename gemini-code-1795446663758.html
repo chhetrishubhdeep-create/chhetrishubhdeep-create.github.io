@@ -1,0 +1,3652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubhdeep Chhetri — 1st Year Data Science & Cybersecurity | Inspiria Knowledge Campus</title>
+<style>
+  @font-face {
+    font-family: 'Archivo Wide';
+    src: url('https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2') format('woff2');
+    font-weight: 300 700;
+    font-stretch: 62% 125%;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Onest';
+    src: url('https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2') format('woff2');
+    font-weight: 400 600;
+    font-display: swap;
+  }
+
+  :root {
+    --deep: #09090B;
+    --dark: #141417;
+    --accent: #3F3F46;
+    --soft: #D4D4D8;
+    --light: #F4F4F5;
+    --aura-blue: #2563EB;
+    --aura-cyan: #38BDF8;
+    --eye-red: #EF4444;
+    --flame-orange: #F97316;
+    --u: min(calc(100vw / 1440), calc(100vh / 810));
+    --s: calc(100vw / 1440);
+    --mb: 0px;
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --ease-expo: cubic-bezier(.19, 1, .22, 1);
+    --ease-spring: cubic-bezier(.22, 1.28, .36, 1);
+  }
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--deep);
+    color: var(--light);
+    font-family: 'Onest', system-ui, -apple-system, sans-serif;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* =========================================================
+     1. CYBER-GYROSCOPIC LOADING SCREEN
+  ========================================================= */
+  .boot-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all;
+    overflow: hidden;
+  }
+
+  .boot-loader.done { pointer-events: none; visibility: hidden; }
+
+  .boot-curtain {
+    position: absolute;
+    left: 0; right: 0;
+    height: 50.5%;
+    background: radial-gradient(circle at center, #0E0E12 0%, #050507 100%);
+    z-index: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    transition: transform 1.05s cubic-bezier(.77, 0, .175, 1);
+  }
+
+  .boot-curtain.top { top: 0; border-bottom: 1px solid rgba(244, 244, 245, 0.28); }
+  .boot-curtain.bottom { bottom: 0; border-top: 1px solid rgba(244, 244, 245, 0.28); }
+  .boot-loader.split .boot-curtain.top { transform: translate3d(0, -102%, 0); }
+  .boot-loader.split .boot-curtain.bottom { transform: translate3d(0, 102%, 0); }
+
+  .boot-seam-flash {
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 2px;
+    background: #FFFFFF;
+    box-shadow: 0 0 28px 3px rgba(255, 255, 255, 0.9);
+    z-index: 4;
+    transform: scale3d(0, 1, 1);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: transform 0.45s var(--ease-expo), opacity 0.45s ease;
+  }
+
+  .boot-loader.split .boot-seam-flash { transform: scale3d(1, 1, 1); opacity: 1; }
+
+  .boot-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-image:
+      linear-gradient(to right, rgba(244, 244, 245, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 244, 245, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    will-change: opacity;
+    transition: opacity 0.45s ease;
+  }
+
+  .boot-loader.split .boot-grid,
+  .boot-loader.split .boot-center-core {
+    opacity: 0;
+    transform: scale3d(1.08, 1.08, 1);
+  }
+
+  .boot-center-core {
+    position: relative;
+    z-index: 3;
+    width: min(740px, 92vw);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    will-change: transform, opacity;
+    transition: opacity 0.4s ease, transform 0.55s var(--ease-expo);
+  }
+
+  .gyro-wrap {
+    position: relative;
+    width: 148px; height: 148px;
+    margin-bottom: 28px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .gyro-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 244, 245, 0.16);
+    will-change: transform;
+  }
+
+  .gyro-ring.r1 { border-top-color: var(--light); border-bottom-color: var(--light); animation: spinCW 2.4s linear infinite; }
+  .gyro-ring.r2 { inset: 14px; border-style: dashed; border-color: rgba(244, 244, 245, 0.35); animation: spinCCW 3.8s linear infinite; }
+  .gyro-ring.r3 { inset: 28px; border-left-color: var(--light); border-right-color: var(--light); animation: spinCW 1.8s cubic-bezier(.45, .05, .55, .95) infinite; }
+
+  @keyframes spinCW { to { transform: rotate3d(0, 0, 1, 360deg); } }
+  @keyframes spinCCW { to { transform: rotate3d(0, 0, 1, -360deg); } }
+
+  .gyro-pct {
+    font-family: 'Archivo Wide', sans-serif;
+    font-size: 26px; font-weight: 500;
+    letter-spacing: -0.02em; color: var(--light);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gyro-pct small { font-size: 12px; opacity: 0.65; }
+  .boot-kicker { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(244, 244, 245, 0.62); margin-bottom: 10px; }
+  .boot-scramble { font-family: 'Archivo Wide', sans-serif; font-size: clamp(22px, 4.2vw, 44px); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--light); margin-bottom: 18px; }
+  .boot-bar-track { width: min(460px, 82vw); height: 2px; background: rgba(244, 244, 245, 0.14); overflow: hidden; margin-bottom: 14px; }
+  .boot-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, rgba(244,244,245,0.4), #FFFFFF); transform: scaleX(0); transform-origin: left; will-change: transform; }
+  .boot-log { font-family: monospace; font-size: 11px; color: rgba(244, 244, 245, 0.58); letter-spacing: 0.06em; }
+
+  /* =========================================================
+     2. 3D PERSPECTIVE POPUP NAME BURST OVERLAY
+  ========================================================= */
+  .name-popup-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    pointer-events: none;
+    perspective: 1200px;
+  }
+
+  .name-popup-ring {
+    position: absolute;
+    width: min(560px, 82vw); height: min(560px, 82vw);
+    border-radius: 50%;
+    border: 1px solid rgba(244, 244, 245, 0.42);
+    opacity: 0;
+    transform: scale3d(0.15, 0.15, 1);
+    will-change: transform, opacity;
+  }
+
+  .name-popup-ring.r-inner { width: min(380px, 60vw); height: min(380px, 60vw); border-style: dashed; }
+
+  .name-popup-card {
+    text-align: center;
+    opacity: 0;
+    transform: translate3d(0, 0, -280px) scale3d(0.42, 0.42, 1) rotateX(22deg);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  .name-popup-kicker {
+    display: inline-block; padding: 6px 16px;
+    border: 1px solid rgba(244, 244, 245, 0.42);
+    background: rgba(9, 9, 11, 0.88);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    margin-bottom: 16px; color: var(--light);
+  }
+
+  .name-popup-main {
+    font-family: 'Archivo Wide', sans-serif;
+    font-size: clamp(34px, 7.2vw, 98px);
+    font-weight: 700; line-height: 0.96;
+    letter-spacing: -0.03em; text-transform: uppercase;
+    color: var(--light);
+    text-shadow: 0 24px 65px rgba(0, 0, 0, 0.96);
+  }
+
+  .name-popup-sub {
+    margin-top: 16px;
+    font-size: clamp(11px, 1.3vw, 14px);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(244, 244, 245, 0.9);
+    background: rgba(9, 9, 11, 0.82);
+    border: 1px solid rgba(244, 244, 245, 0.18);
+    padding: 7px 18px; display: inline-block;
+  }
+
+  /* =========================================================
+     3. MAIN STAGE & PARALLAX PLATES
+  ========================================================= */
+  .stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--deep);
+    will-change: transform;
+  }
+
+  .plate, .cam {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transform-origin: center;
+    filter: grayscale(1) contrast(1.18) brightness(0.88);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  .stage.pre .plate-h1 { transform: scale3d(1.3, 1.3, 1); }
+  .plate-s2 { opacity: 0; filter: grayscale(1) contrast(1.22) brightness(0.42); }
+  .cam { opacity: 0; pointer-events: none; }
+  .stage.cam-on .cam { opacity: 1; }
+  .stage.is-s2 .plate-s2 { opacity: 1; }
+
+  .grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(244, 244, 245, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 244, 245, 0.035) 1px, transparent 1px);
+    background-size: calc(80 * var(--u)) calc(80 * var(--u));
+    pointer-events: none; z-index: 1;
+  }
+
+  .shade {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: linear-gradient(
+      180deg,
+      rgba(9, 9, 11, 0.86) 0%,
+      rgba(9, 9, 11, 0.3) 26%,
+      rgba(9, 9, 11, 0.06) 46%,
+      rgba(9, 9, 11, 0.14) 72%,
+      rgba(9, 9, 11, 0.65) 100%
+    );
+  }
+
+  /* =========================================================
+     4. FOREGROUND MONUMENT ("SHUBHDEEP")
+        - NORMAL CLEAN TYPOGRAPHY (NO CURVE/WARP)
+        - REFINED SMALLER SCALE + REALISTIC GRAVITY-SETTLE PHYSICS
+  ========================================================= */
+  .fg {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: calc(810 * var(--s));
+    overflow: hidden; pointer-events: none; z-index: 3;
+    perspective: 1100px;
+  }
+
+  .stage.pre .fg,
+  .stage.pre header,
+  .stage.pre .glyphs,
+  .stage.pre .h1 { opacity: 0; }
+
+  .stage.rm.is-s2 .fg { display: none; }
+
+  .word {
+    position: absolute;
+    left: calc(44 * var(--s));
+    top: calc(542 * var(--s));
+    z-index: 1;
+    font-family: 'Archivo Wide', sans-serif;
+    font-stretch: 100%;
+    font-weight: 700;
+    font-size: calc(74 * var(--s));
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--light);
+    white-space: nowrap;
+    text-align: left;
+    pointer-events: auto;
+    cursor: default;
+    transform: translate3d(0, 0, 0);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.55) 92%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.55) 92%, transparent 100%);
+  }
+
+  .word > span {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .word i {
+    display: inline-block;
+    font-style: normal;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    background: linear-gradient(180deg, #FFFFFF 18%, #E4E4E7 68%, #71717A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.34s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .word i:hover {
+    transform: translate3d(0, -10px, 0) !important;
+  }
+
+  .mounds {
+    position: absolute; left: 0; bottom: 0; z-index: 2;
+    width: 100%; height: calc(810 * var(--s) * 0.64 + var(--mb));
+    object-fit: fill;
+    filter: grayscale(1) contrast(1.25) brightness(0.85);
+    will-change: transform; backface-visibility: hidden; pointer-events: none;
+  }
+
+  .mound-l { clip-path: inset(0 50% 0 0); }
+  .mound-r { clip-path: inset(0 0 0 50%); }
+
+  /* =========================================================
+     5. HEADER & KINETIC NAVIGATION
+  ========================================================= */
+  header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: calc(86 * var(--u));
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 calc(30 * var(--u)) 0 calc(26 * var(--u));
+    z-index: 6;
+  }
+
+  .logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: max(40px, calc(52 * var(--u))); height: max(40px, calc(52 * var(--u)));
+    will-change: transform; transition: transform 0.4s var(--ease-spring);
+  }
+
+  .logo:hover { transform: rotate3d(0, 0, 1, -10deg) scale3d(1.08, 1.08, 1); }
+
+  .nav-list {
+    position: absolute;
+    left: calc(320 * var(--u)); top: 50%;
+    transform: translate3d(0, -50%, 0);
+    list-style: none; display: flex; align-items: center;
+    gap: calc(44 * var(--u));
+  }
+
+  .nav-list li { overflow: hidden; }
+
+  .nav-list a, .nav-list button {
+    position: relative; display: inline-block;
+    padding: 6px 0; line-height: 14px;
+    font-size: max(11px, calc(12.5 * var(--u)));
+    font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; opacity: 0.92;
+    will-change: transform, opacity; transition: opacity 0.25s ease;
+  }
+
+  .nav-list a::after, .nav-list button::after {
+    content: ''; position: absolute; left: 0; bottom: 2px;
+    width: 100%; height: 1px; background: var(--light);
+    transform: scale3d(0, 1, 1); transform-origin: right;
+    transition: transform 0.38s var(--ease-expo);
+  }
+
+  .nav-list a:hover, .nav-list button:hover { opacity: 1; }
+  .nav-list a:hover::after, .nav-list button:hover::after { transform: scale3d(1, 1, 1); transform-origin: left; }
+
+  .header-right { display: flex; align-items: center; gap: calc(16 * var(--u)); }
+
+  .contact-pill {
+    display: inline-flex; align-items: center; gap: calc(8 * var(--u));
+    height: max(32px, calc(36 * var(--u))); padding: 0 calc(16 * var(--u));
+    border: 1px solid rgba(244, 244, 245, 0.38); border-radius: 999px;
+    background: rgba(9, 9, 11, 0.72);
+    font-size: max(11px, calc(12 * var(--u))); font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    will-change: transform;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-spring);
+  }
+
+  .contact-pill:hover { background: var(--light); color: var(--deep); border-color: var(--light); transform: scale3d(1.05, 1.05, 1); }
+
+  .menu-btn {
+    width: max(28px, calc(32 * var(--u))); height: max(28px, calc(24 * var(--u)));
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
+    gap: max(6px, calc(9 * var(--u)));
+  }
+
+  .menu-btn span { display: block; width: 100%; height: 1.5px; background: var(--light); transition: transform 0.3s ease; }
+  .menu-btn:hover span:last-child { transform: scale3d(0.7, 1, 1); transform-origin: right; }
+
+  /* Left Glyph Column */
+  .glyphs {
+    position: absolute; left: calc(32 * var(--u)); top: calc(211 * var(--u));
+    display: flex; flex-direction: column; gap: calc(13.8 * var(--u));
+    z-index: 4; pointer-events: none;
+  }
+
+  .glyphs svg {
+    width: max(11px, calc(17 * var(--u))); height: max(11px, calc(17 * var(--u)));
+    color: rgba(244, 244, 245, 0.8);
+    will-change: transform, opacity;
+    animation: glyphFloat 4s ease-in-out infinite alternate;
+  }
+
+  .glyphs svg:nth-child(2n) { animation-delay: 0.6s; }
+  .glyphs svg:nth-child(3n) { animation-delay: 1.2s; }
+
+  @keyframes glyphFloat {
+    from { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.65; }
+    to { transform: translate3d(0, -4px, 0) rotate(12deg); opacity: 1; }
+  }
+
+  /* =========================================================
+     6. HERO TITLE ("SHUBHDEEP CHHETRI — DATA SCIENCE & CYBERSECURITY")
+        SHATTERS ONE BY ONE ON KATANA-DEFLECTED SHURIKEN IMPACT,
+        DROPS SLOWLY WITH REALISTIC BURNING FLAMES & MID-AIR ASH
+  ========================================================= */
+  .h1 { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .h1 a, .h1 button { pointer-events: auto; }
+  .stage.is-s2 .h1 { opacity: 0; pointer-events: none; }
+
+  .hero-title-wrap {
+    position: absolute;
+    left: calc(38 * var(--u)); top: calc(92 * var(--u));
+    pointer-events: auto;
+  }
+
+  .hero-title {
+    position: relative; display: inline-block;
+    font-family: 'Archivo Wide', sans-serif;
+    font-stretch: 100%; font-weight: 500;
+    font-size: calc(33.5 * var(--u)); line-height: 1.18;
+    letter-spacing: -0.015em; text-transform: uppercase;
+    white-space: nowrap; cursor: default; padding-bottom: 6px;
+  }
+
+  .hero-title-line {
+    position: absolute; left: 0; bottom: 0;
+    height: 1.5px; width: 100%;
+    background: linear-gradient(90deg, #FFFFFF 0%, rgba(244,244,245,0.45) 65%, transparent 100%);
+    transform: scale3d(0, 1, 1); transform-origin: left;
+    will-change: transform;
+  }
+
+  .hero-title .h-char {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+    color: var(--light);
+    transition: color 0.28s ease, text-shadow 0.28s ease;
+  }
+
+  .hero-title .h-char.space { width: 0.32em; }
+  .hero-title .h-accent { color: #D4D4D8; font-weight: 400; }
+
+  /* Realistic Multi-Stage Burning & Mid-Air Incineration States */
+  .hero-title .h-char.ignited-letter {
+    color: #FFFBEB !important;
+    text-shadow:
+      0 -2px 6px #FDE047,
+      0 -6px 16px #F97316,
+      0 -12px 28px #EA580C,
+      0 2px 14px #DC2626 !important;
+  }
+
+  .hero-title .h-char.midair-burning {
+    color: #FDBA74 !important;
+    filter: brightness(1.35) drop-shadow(0 -6px 10px #F97316);
+    text-shadow:
+      0 -4px 10px #F97316,
+      0 -10px 22px #EF4444,
+      0 0 12px #7C2D12 !important;
+  }
+
+  .hero-title .h-char.charred-ash {
+    color: #52525B !important;
+    filter: brightness(0.75);
+    text-shadow:
+      0 0 8px rgba(249, 115, 22, 0.8),
+      0 0 14px rgba(220, 38, 38, 0.55) !important;
+  }
+
+  /* Rising Fire Flame & Glowing Ash Particles */
+  .ash-particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 68;
+    will-change: transform, opacity;
+  }
+
+  .flame-wisp {
+    position: fixed;
+    pointer-events: none;
+    z-index: 69;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 70%, #FEF08A 0%, #F97316 48%, #DC2626 82%, transparent 100%);
+    filter: blur(1.5px);
+    mix-blend-mode: screen;
+    will-change: transform, opacity;
+  }
+
+  .shatter-impact-flash {
+    position: fixed;
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFFFF 0%, #38BDF8 42%, #F97316 74%, transparent 100%);
+    box-shadow: 0 0 54px 16px rgba(56, 189, 248, 0.9);
+    opacity: 0; pointer-events: none; z-index: 66;
+  }
+
+  .hero-body {
+    position: absolute;
+    left: calc(1182 * var(--u)); top: calc(99 * var(--u));
+    width: calc(222 * var(--u)); overflow: hidden;
+    font-size: max(11px, calc(12.6 * var(--u))); line-height: 1.42;
+    color: rgba(244, 244, 245, 0.9); pointer-events: auto;
+  }
+
+  .hero-body span { display: block; will-change: transform, opacity; }
+
+  .video-card {
+    position: absolute;
+    left: calc(92 * var(--u)); top: calc(206 * var(--u));
+    width: calc(164 * var(--u)); height: calc(114 * var(--u));
+    border: 1px solid rgba(244, 244, 245, 0.25);
+    background-color: var(--dark);
+    background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80');
+    background-size: cover; background-position: center;
+    filter: grayscale(1) contrast(1.25);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    will-change: transform, opacity;
+    transition: border-color 0.3s ease, transform 0.4s var(--ease-spring);
+  }
+
+  .video-card::after { content: ''; position: absolute; inset: 0; background: rgba(9, 9, 11, 0.28); pointer-events: none; }
+  .video-card:hover { border-color: rgba(244, 244, 245, 0.78); transform: scale3d(1.05, 1.05, 1); }
+  #play { position: relative; z-index: 1; width: max(16px, calc(26 * var(--u))); height: max(16px, calc(26 * var(--u))); }
+
+  .captions {
+    position: absolute; left: 0; right: 0; bottom: calc(14 * var(--u));
+    height: calc(40 * var(--u)); pointer-events: auto;
+  }
+
+  .cap { position: absolute; bottom: 0; overflow: hidden; will-change: transform; transition: transform 0.35s var(--ease-spring); }
+  .cap:hover { transform: translate3d(0, -4px, 0); }
+  .cap-1 { left: calc(37 * var(--u)); }
+  .cap-2 { left: calc(411 * var(--u)); }
+  .cap-3 { left: calc(786 * var(--u)); }
+  .cap-4 { left: calc(1165 * var(--u)); }
+  .mi { display: flex; align-items: center; gap: calc(14 * var(--u)); will-change: transform; }
+  .cap-num { font-family: 'Archivo Wide', sans-serif; font-stretch: 104%; font-weight: 300; font-size: calc(33.3 * var(--u)); line-height: 1; }
+  .cap-text { border-left: 1px solid rgba(244, 244, 245, 0.4); padding-left: calc(12 * var(--u)); font-size: max(11px, calc(11.6 * var(--u))); line-height: 1.3; color: rgba(244, 244, 245, 0.88); }
+
+  /* =========================================================
+     7. SECTION 2 (STATE 2 - TECH BACKDROP & TECH CARDS)
+  ========================================================= */
+  .s2 { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .stage.is-s2 .s2 { pointer-events: auto; }
+  .s2-el { opacity: 0; will-change: transform, opacity; backface-visibility: hidden; }
+  .stage.is-s2 .s2-el { opacity: 1; }
+
+  .s2-title {
+    position: absolute; left: calc(74 * var(--u)); top: calc(118 * var(--u));
+    font-family: 'Archivo Wide', sans-serif; font-stretch: 92%; font-weight: 500;
+    font-size: calc(37.7 * var(--u)); line-height: calc(43 * var(--u));
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #F4F4F5 0%, #9CA3AF 50%, #F4F4F5 100%);
+    background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: textShimmer 6s linear infinite;
+  }
+
+  @keyframes textShimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+
+  .s2-para { position: absolute; left: calc(74 * var(--u)); top: calc(278 * var(--u)); width: calc(335 * var(--u)); font-size: max(11px, calc(14 * var(--u))); line-height: 1.5; color: rgba(244, 244, 245, 0.92); }
+  .s2-campus-tag { display: inline-block; margin-top: calc(12 * var(--u)); padding: calc(5 * var(--u)) calc(10 * var(--u)); border: 1px solid rgba(244, 244, 245, 0.28); border-radius: 4px; font-size: max(11px, calc(11.2 * var(--u))); letter-spacing: 0.04em; text-transform: uppercase; color: var(--light); background: rgba(9, 9, 11, 0.65); }
+  .s2-social-row { display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); margin-top: calc(14 * var(--u)); }
+  .s2-social-link { display: inline-flex; align-items: center; gap: 6px; padding: calc(6 * var(--u)) calc(12 * var(--u)); border: 1px solid rgba(244, 244, 245, 0.32); background: rgba(9, 9, 11, 0.68); font-size: max(11px, calc(11.5 * var(--u))); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-spring); }
+  .s2-social-link:hover { background: var(--light); color: var(--deep); border-color: var(--light); transform: translate3d(0, -2px, 0); }
+  .s2-arrow { position: absolute; left: calc(73 * var(--u)); top: calc(542 * var(--u)); display: inline-flex; align-items: center; gap: calc(10 * var(--u)); transition: transform 0.3s var(--ease-out); }
+  .s2-arrow:hover { transform: translate3d(3px, -3px, 0); }
+  .s2-arrow-label { font-size: max(11px, calc(12 * var(--u))); letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid rgba(244, 244, 245, 0.5); padding-bottom: 2px; }
+
+  .cards-row { position: absolute; left: calc(704 * var(--u)); top: calc(480 * var(--u)); display: flex; gap: calc(19 * var(--u)); }
+  .p-card { position: relative; display: block; width: calc(216 * var(--u)); height: calc(246 * var(--u)); background: var(--dark); border: 1px solid rgba(244, 244, 245, 0.22); overflow: hidden; text-align: left; transition: border-color 0.35s ease, transform 0.4s var(--ease-spring); }
+  .p-card:hover { border-color: rgba(244, 244, 245, 0.78); transform: translate3d(0, -6px, 0); }
+  .p-card-img { position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(1) contrast(1.24) brightness(0.85); will-change: transform; transition: transform 0.85s var(--ease-out); }
+  .stage.rm .p-card-img { transition: none; }
+  .p-card:hover .p-card-img { transform: scale3d(1.08, 1.08, 1); }
+  .c1 .p-card-img { background-image: url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=80'); }
+  .c2 .p-card-img { background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80'); }
+  .c3 .p-card-img { background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80'); }
+  .p-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, 0.08) 35%, rgba(9, 9, 11, 0.88) 100%); pointer-events: none; }
+  .p-card-meta { position: absolute; left: calc(16 * var(--u)); right: calc(16 * var(--u)); bottom: calc(14 * var(--u)); z-index: 2; }
+  .p-card-sub { display: block; font-size: max(11px, calc(11 * var(--u))); color: rgba(244, 244, 245, 0.72); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 3px; }
+  .p-card-label { display: block; font-size: max(11px, calc(15 * var(--u))); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: var(--light); }
+
+  .scroll-cue { position: absolute; right: calc(30 * var(--u)); top: calc(195 * var(--u)); writing-mode: vertical-rl; font-size: max(11px, calc(11 * var(--u))); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 244, 245, 0.7); z-index: 4; pointer-events: none; will-change: transform, opacity; animation: cueBounce 2.2s ease-in-out infinite; }
+  @keyframes cueBounce { 0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.55; } 50% { transform: translate3d(0, 8px, 0); opacity: 1; } }
+
+  /* =========================================================
+     8. REALISTIC SHINOBI AI SENTINEL ("LIMITLESS")
+        - HANGING ON SIDE WALL WITH GRAPPLING LINE + REALISTIC ANATOMY
+        - ZOOM IN + GLOWING RED EYES + DARK SHADOW + THROWS SHURIKEN
+        - PREMIUM SHATTERED SCREEN GLASS OVERLAY + REALISTIC GLASS SFX
+        - CHAT POPUP -> SLOW UPWARD SHURIKEN TOSS -> DRAWS KATANA FROM BACK
+          -> STRIKES SHURIKEN -> DEFLECTS INTO UPPER TEXT -> BURNING ASH DROP!
+  ========================================================= */
+  .limitless-hang-anchor {
+    position: fixed;
+    z-index: 48;
+    display: flex; flex-direction: column; align-items: center;
+    cursor: pointer; user-select: none;
+    transition: left 0.9s var(--ease-expo), right 0.9s var(--ease-expo), top 0.9s var(--ease-expo), opacity 0.45s ease, transform 0.5s var(--ease-spring);
+  }
+
+  /* Clinging to the Right / Left Side Wall */
+  .limitless-hang-anchor.wall-top-right { top: 96px; right: 10px; left: auto; }
+  .limitless-hang-anchor.wall-top-left  { top: 96px; left: 10px; right: auto; }
+  .limitless-hang-anchor.wall-mid-right { top: 184px; right: 10px; left: auto; }
+
+  .limitless-hang-anchor.hidden-shadow { opacity: 0; pointer-events: none; transform: scale3d(0.4, 0.4, 1); }
+
+  .ninja-rope {
+    width: 2.5px; height: 54px;
+    background: repeating-linear-gradient(180deg, #38BDF8 0px, #1E3A8A 3px, #09090B 6px);
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.85);
+    transform-origin: top center;
+    transition: height 0.5s var(--ease-spring);
+  }
+
+  .limitless-hang-anchor:hover .ninja-rope { height: 68px; }
+
+  .ninja-hang-rig {
+    display: flex; flex-direction: column; align-items: center;
+    transform-origin: top center;
+    animation: ninjaWallClingSway 3.6s ease-in-out infinite alternate;
+    filter: drop-shadow(-8px 14px 26px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 16px rgba(37, 99, 235, 0.72));
+  }
+
+  @keyframes ninjaWallClingSway {
+    0% { transform: rotate(-3.5deg) translate3d(0, 0, 0); }
+    100% { transform: rotate(3.5deg) translate3d(-2px, 3px, 0); }
+  }
+
+  .ninja-hang-badge {
+    margin-top: 6px; padding: 4px 11px; border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    background: rgba(5, 8, 18, 0.94);
+    font-family: 'Archivo Wide', sans-serif;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #E0F2FE;
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.65);
+    white-space: nowrap;
+  }
+
+  .ninja-hang-badge span {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: #EF4444; margin-right: 6px;
+    box-shadow: 0 0 10px #EF4444, 0 0 18px #EF4444;
+  }
+
+  /* =========================================================
+     DARK SHADOW VIGNETTE + RED EYES ZOOM-IN OVERLAY
+  ========================================================= */
+  .shadow-eclipse-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 52;
+    pointer-events: none;
+    background: radial-gradient(circle at 75% 45%, rgba(5, 8, 18, 0.35) 0%, rgba(2, 3, 7, 0.92) 72%, #000000 100%);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .shadow-eclipse-veil.active { visibility: visible; }
+
+  .red-eyes-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, rgba(28, 4, 8, 0.78) 0%, rgba(2, 2, 5, 0.96) 86%);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    overflow: hidden;
+  }
+
+  .red-eyes-zoom-overlay.active { visibility: visible; }
+
+  .eyes-speed-lines {
+    position: absolute;
+    inset: -20%;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(239, 68, 68, 0.18) 0deg 2deg,
+      transparent 2deg 10deg
+    );
+    animation: spinCW 8s linear infinite;
+    opacity: 0.75;
+  }
+
+  .red-eyes-closeup-box {
+    position: relative;
+    z-index: 2;
+    width: min(680px, 94vw);
+    display: flex; flex-direction: column; align-items: center;
+    will-change: transform, opacity;
+  }
+
+  .red-eyes-caption {
+    margin-top: 14px;
+    font-family: 'Archivo Wide', sans-serif;
+    font-size: clamp(12px, 1.8vw, 17px);
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #FCA5A5;
+    text-shadow: 0 0 18px #EF4444, 0 0 36px #DC2626;
+  }
+
+  /* =========================================================
+     PREMIUM TEMPERED SCREEN GLASS SHATTER OVERLAY
+  ========================================================= */
+  .glass-shatter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 54;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    backdrop-filter: blur(2.5px) contrast(1.06);
+    -webkit-backdrop-filter: blur(2.5px) contrast(1.06);
+  }
+
+  .glass-shatter-overlay.active { visibility: visible; }
+
+  .glass-shatter-svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 8px rgba(224, 242, 254, 0.55)) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.85));
+  }
+
+  .glass-flash-burst {
+    position: fixed;
+    inset: 0;
+    z-index: 68;
+    pointer-events: none;
+    background: radial-gradient(circle at 34% 48%, rgba(255, 255, 255, 0.95) 0%, rgba(186, 230, 253, 0.45) 28%, transparent 65%);
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACTIVE SIDE-SCREEN HUMAN NINJA STAGE
+  ========================================================= */
+  .limitless-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    pointer-events: none;
+    background: radial-gradient(circle at 82% 55%, rgba(15, 23, 42, 0.42) 0%, rgba(5, 5, 8, 0.78) 100%);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+  .limitless-stage.active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+  .ninja-side-warrior {
+    position: fixed;
+    right: clamp(12px, 4vw, 64px);
+    bottom: 0;
+    z-index: 56;
+    width: clamp(230px, 26vw, 350px);
+    height: clamp(390px, 68vh, 560px);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+
+  .ninja-blue-black-aura {
+    position: absolute;
+    inset: 4% 8% 0 8%;
+    border-radius: 48% 48% 12% 12%;
+    background: radial-gradient(
+      ellipse at 50% 48%,
+      rgba(56, 189, 248, 0.34) 0%,
+      rgba(29, 78, 216, 0.42) 38%,
+      rgba(9, 13, 28, 0.85) 68%,
+      transparent 82%
+    );
+    filter: blur(18px);
+    animation: auraSurge 2.2s ease-in-out infinite alternate;
+    z-index: 1;
+  }
+
+  @keyframes auraSurge {
+    0% { transform: scale3d(0.95, 0.97, 1) translate3d(0, 4px, 0); opacity: 0.78; }
+    100% { transform: scale3d(1.06, 1.04, 1) translate3d(0, -6px, 0); opacity: 1; }
+  }
+
+  .warrior-svg {
+    position: relative;
+    z-index: 2;
+    width: 100%; height: 100%;
+    overflow: visible;
+    filter:
+      drop-shadow(0 0 14px rgba(56, 189, 248, 0.65))
+      drop-shadow(0 0 32px rgba(29, 78, 216, 0.75))
+      drop-shadow(0 24px 40px rgba(0, 0, 0, 0.98));
+  }
+
+  .red-eye-glow {
+    filter: drop-shadow(0 0 6px #EF4444) drop-shadow(0 0 14px #DC2626);
+    animation: redEyePulse 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes redEyePulse {
+    0% { opacity: 0.86; }
+    100% { opacity: 1; }
+  }
+
+  .sword-aura-blade {
+    filter:
+      drop-shadow(0 0 8px #38BDF8)
+      drop-shadow(0 0 18px #1D4ED8)
+      drop-shadow(0 0 28px #09090B);
+  }
+
+  .sword-flame-tongue {
+    opacity: 0;
+    transform-origin: center;
+  }
+
+  .ninja-attitude-bubble {
+    position: fixed;
+    right: clamp(235px, 29vw, 410px);
+    bottom: clamp(220px, 42vh, 360px);
+    z-index: 57;
+    max-width: min(360px, 78vw);
+    padding: 13px 18px;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    background: rgba(6, 9, 19, 0.95);
+    box-shadow: 0 0 32px rgba(37, 99, 235, 0.35), 0 20px 50px rgba(0, 0, 0, 0.92);
+    opacity: 0;
+    transform: translate3d(16px, 0, 0) scale3d(0.92, 0.92, 1);
+  }
+
+  .ninja-attitude-kicker {
+    font-family: 'Archivo Wide', sans-serif;
+    font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #38BDF8; margin-bottom: 4px;
+  }
+
+  .ninja-attitude-quote { font-size: 13.5px; font-weight: 500; line-height: 1.42; color: var(--light); }
+
+  /* =========================================================
+     FLAME & BLUE-BLACK SWORD SLASH ARC + THROWN SHURIKEN
+  ========================================================= */
+  .sword-slash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 66;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .thrown-shuriken-projectile {
+    position: fixed;
+    z-index: 67;
+    width: 72px; height: 72px;
+    pointer-events: none; opacity: 0;
+    filter: drop-shadow(0 0 18px #38BDF8) drop-shadow(0 0 30px #F97316);
+    will-change: transform, opacity;
+  }
+
+  /* =========================================================
+     SHURIKEN ZOOM-IN CHAT PORTAL (EMERGES FROM CRACKED GLASS)
+  ========================================================= */
+  .shuriken-portal-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 58;
+    display: flex; align-items: center;
+    justify-content: flex-start;
+    padding-left: clamp(16px, 8vw, 140px);
+    pointer-events: none;
+    perspective: 1200px;
+  }
+
+  .shuriken-chat-star {
+    position: relative;
+    width: min(510px, 88vw); height: min(510px, 80vh);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transform: translate3d(260px, 120px, -440px) scale3d(0.05, 0.05, 1) rotate3d(0, 0, 1, -540deg);
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+
+  .shuriken-chat-star.open { pointer-events: auto; }
+
+  .shuriken-blade-bg {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px); height: calc(100% + 48px);
+    pointer-events: none;
+    filter: drop-shadow(0 0 22px rgba(37, 99, 235, 0.55)) drop-shadow(0 28px 65px rgba(0, 0, 0, 0.95));
+  }
+
+  .shuriken-blade-bg.spinning-idle { animation: shurikenIdleSpin 36s linear infinite; }
+  @keyframes shurikenIdleSpin { from { transform: rotate3d(0, 0, 1, 0deg); } to { transform: rotate3d(0, 0, 1, 360deg); } }
+
+  .shuriken-chat-core {
+    position: relative; z-index: 2;
+    width: min(395px, 82vw); height: min(415px, 68vh);
+    background: rgba(8, 10, 18, 0.96);
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 0 6px rgba(5, 7, 14, 0.8), 0 0 36px rgba(37, 99, 235, 0.4), 0 25px 70px rgba(0, 0, 0, 0.96);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  .sc-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.16), rgba(9, 9, 11, 0.4));
+  }
+
+  .sc-title-group { display: flex; align-items: center; gap: 10px; }
+  .sc-shuriken-icon { width: 22px; height: 22px; animation: spinCW 6s linear infinite; }
+  .sc-name { font-family: 'Archivo Wide', sans-serif; font-size: 13.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light); }
+  .sc-sub { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #7DD3FC; }
+
+  .sc-close-btn {
+    padding: 5px 10px;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    background: rgba(239, 68, 68, 0.12);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #FCA5A5;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .sc-close-btn:hover { background: #EF4444; color: #FFFFFF; }
+
+  .sc-messages {
+    flex: 1; overflow-y: auto; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    scrollbar-width: thin; scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+  }
+
+  .sc-msg { max-width: 86%; padding: 9px 13px; font-size: 12.5px; line-height: 1.45; border: 1px solid rgba(244, 244, 245, 0.16); }
+  .sc-msg.bot { align-self: flex-start; background: rgba(30, 58, 138, 0.22); color: var(--light); border-left: 2.5px solid #38BDF8; }
+  .sc-msg.user { align-self: flex-end; background: var(--light); color: var(--deep); font-weight: 500; }
+
+  .sc-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; border-top: 1px solid rgba(56, 189, 248, 0.15); background: rgba(5, 7, 14, 0.85); }
+  .sc-chip { padding: 4px 9px; border: 1px solid rgba(56, 189, 248, 0.32); font-size: 10.5px; color: #BAE6FD; transition: background-color 0.2s ease, color 0.2s ease; }
+  .sc-chip:hover { background: #38BDF8; color: #050507; }
+
+  .sc-input-bar { display: flex; border-top: 1px solid rgba(56, 189, 248, 0.25); background: #060811; }
+  .sc-input-bar input { flex: 1; padding: 11px 13px; background: transparent; border: none; color: var(--light); font-family: inherit; font-size: 12.5px; outline: none; }
+  .sc-input-bar button { padding: 0 16px; background: #38BDF8; color: #050507; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: opacity 0.2s ease; }
+  .sc-input-bar button:hover { opacity: 0.88; }
+
+  /* =========================================================
+     9. INTERACTIVE CONTACT MODAL
+  ========================================================= */
+  .contact-modal-wrap {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(9, 9, 11, 0.88);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; opacity: 0; visibility: hidden;
+    will-change: opacity; transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+
+  .contact-modal-wrap.open { opacity: 1; visibility: visible; }
+
+  .contact-box {
+    width: 100%; max-width: 580px;
+    background: #111114; border: 1px solid rgba(244, 244, 245, 0.22);
+    padding: 30px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9);
+    transform: translate3d(0, 24px, 0) scale3d(0.95, 0.95, 1);
+    will-change: transform; transition: transform 0.38s var(--ease-spring);
+  }
+
+  .contact-modal-wrap.open .contact-box { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+
+  .cb-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid rgba(244, 244, 245, 0.12); }
+  .cb-kicker { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244, 244, 245, 0.65); margin-bottom: 6px; }
+  .cb-title { font-family: 'Archivo Wide', sans-serif; font-size: 22px; font-weight: 500; text-transform: uppercase; letter-spacing: -0.01em; }
+  .cb-close { width: 36px; height: 36px; border: 1px solid rgba(244, 244, 245, 0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; transition: background-color 0.2s ease, color 0.2s ease; }
+  .cb-close:hover { background: var(--light); color: var(--deep); }
+  .cb-info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .cb-info-card { padding: 12px 14px; border: 1px solid rgba(244, 244, 245, 0.14); background: rgba(244, 244, 245, 0.03); }
+  .cb-info-card span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(244, 244, 245, 0.55); margin-bottom: 4px; }
+  .cb-info-card strong { display: block; font-size: 12.5px; font-weight: 500; color: var(--light); line-height: 1.35; }
+  .copy-btn { margin-top: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: underline; color: var(--light); }
+  .cb-links-bar { display: flex; gap: 10px; margin-bottom: 18px; }
+  .cb-ext-link { flex: 1; text-align: center; padding: 10px 12px; border: 1px solid rgba(244, 244, 245, 0.25); background: rgba(244, 244, 245, 0.05); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease; }
+  .cb-ext-link:hover { background: var(--light); color: var(--deep); }
+  .cb-form { display: flex; flex-direction: column; gap: 12px; }
+  .cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cb-form input, .cb-form textarea { width: 100%; padding: 12px 14px; background: rgba(244, 244, 245, 0.04); border: 1px solid rgba(244, 244, 245, 0.18); color: var(--light); font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.2s ease; }
+  .cb-form input:focus, .cb-form textarea:focus { border-color: var(--light); }
+  .cb-form textarea { min-height: 86px; resize: vertical; }
+  .cb-submit { height: 46px; background: var(--light); color: var(--deep); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.2s ease; }
+  .cb-submit:hover { opacity: 0.88; }
+  .cb-status { font-size: 12px; color: var(--light); min-height: 18px; text-align: center; }
+
+  /* =========================================================
+     10. RESPONSIVE BREAKPOINTS
+  ========================================================= */
+  @media (max-width: 820px), (max-aspect-ratio: 1/1) {
+    :root { --u: calc(100vw / 390); --mb: 96px; }
+    .shade { background: linear-gradient(180deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.65) 32%, rgba(9, 9, 11, 0.28) 50%, rgba(9, 9, 11, 0) 64%, rgba(9, 9, 11, 0.5) 100%); }
+    header { height: auto; padding: 16px 18px 0; flex-wrap: wrap; }
+    .logo { width: 42px; height: 42px; }
+    .nav-list { position: static; transform: none; order: 3; width: 100%; justify-content: space-between; gap: 8px; margin-top: 6px; }
+    .nav-list a, .nav-list button { font-size: 11px; }
+    .menu-btn { width: 30px; height: 28px; gap: 7px; }
+    .glyphs { flex-direction: row; left: 18px; top: 96px; gap: 12px; }
+    .glyphs svg { width: 13px; height: 13px; }
+    .hero-title-wrap { left: 18px; right: 18px; top: 118px; }
+    .hero-title { white-space: normal; font-size: min(21px, 5.2vw); line-height: 1.24; }
+    .hero-body { left: 18px; top: calc(118px + 3 * 1.24 * min(21px, 5.2vw) + 16px); width: min(300px, 60vw); font-size: 12.5px; }
+    .video-card { left: auto; right: 18px; top: calc(118px + 3 * 1.24 * min(21px, 5.2vw) + 16px); width: min(120px, 26vw); height: min(84px, 18vw); }
+    .captions { left: 18px; right: 18px; bottom: 16px; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cap { position: static; }
+    .mi { gap: 10px; }
+    .cap-num { font-size: 22px; }
+    .cap-text { font-size: 11px; padding-left: 8px; }
+    .fg { height: calc(100vw * 810 / 1440 + 192px); }
+    .word { left: 18px; font-size: calc(74 * var(--s)); top: calc(520 * var(--s)); }
+    .s2-title { left: 18px; top: 118px; font-size: min(23px, 5.8vw); line-height: 1.26; }
+    .s2-para { left: 18px; top: calc(118px + 3 * 1.26 * min(23px, 5.8vw) + 12px); width: min(345px, calc(100vw - 36px)); font-size: 12px; }
+    .cards-row { left: 18px; right: 18px; top: auto; bottom: 20px; gap: 8px; }
+    .p-card { width: calc((100vw - 52px) / 3); height: calc(((100vw - 52px) / 3) * 246 / 216); }
+    .p-card-label { font-size: 11px; }
+    .s2-arrow { left: 18px; top: auto; bottom: calc(((100vw - 52px) / 3) * 246 / 216 + 32px); }
+    .scroll-cue { display: none; }
+    .limitless-hang-anchor.wall-top-right { top: 102px; right: 6px; }
+    .shuriken-portal-wrap { justify-content: center; padding-left: 0; }
+    .ninja-side-warrior { right: -10px; width: 190px; height: 340px; }
+    .ninja-attitude-bubble { right: 18px; bottom: 350px; }
+    .cb-info-row, .cb-grid, .cb-links-bar { grid-template-columns: 1fr; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. CYBER-GYROSCOPIC LOADING SCREEN -->
+  <div class="boot-loader" id="boot-loader" aria-hidden="true">
+    <div class="boot-curtain top"></div>
+    <div class="boot-curtain bottom"></div>
+    <div class="boot-seam-flash"></div>
+    <div class="boot-grid"></div>
+    <div class="boot-center-core">
+      <div class="gyro-wrap">
+        <div class="gyro-ring r1"></div>
+        <div class="gyro-ring r2"></div>
+        <div class="gyro-ring r3"></div>
+        <div class="gyro-pct" id="boot-pct">000<small>%</small></div>
+      </div>
+      <div class="boot-kicker">1st Year • Data Science &amp; Cybersecurity</div>
+      <div class="boot-scramble" id="boot-scramble">SHUBHDEEP CHHETRI</div>
+      <div class="boot-bar-track">
+        <div class="boot-bar-fill" id="boot-bar-fill"></div>
+      </div>
+      <div class="boot-log" id="boot-log">&gt; calibrating neural_telemetry &amp; zero_trust_kernel...</div>
+    </div>
+  </div>
+
+  <!-- 2. 3D PERSPECTIVE POPUP NAME BURST OVERLAY -->
+  <div class="name-popup-stage" id="name-popup-stage" aria-hidden="true">
+    <div class="name-popup-ring" id="name-popup-ring-1"></div>
+    <div class="name-popup-ring r-inner" id="name-popup-ring-2"></div>
+    <div class="name-popup-card" id="name-popup-card">
+      <div class="name-popup-kicker">1st Year • Data Science &amp; Cybersecurity</div>
+      <div class="name-popup-main" id="name-popup-main">SHUBHDEEP<br>CHHETRI</div>
+      <div class="name-popup-sub">Inspiria Knowledge Campus • Siliguri, Darjeeling</div>
+    </div>
+  </div>
+
+  <!-- 3. MAIN CINEMATIC STAGE -->
+  <main class="stage pre" id="stage">
+    <img
+      class="plate plate-h1"
+      id="plate-h1"
+      src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85"
+      alt="Monochrome architectural backdrop"
+      fetchpriority="high"
+      decoding="async"
+    >
+
+    <img
+      class="plate plate-s2"
+      id="plate-s2"
+      src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=85"
+      alt="Monochrome microchip and data hardware circuit architecture"
+      decoding="async"
+    >
+
+    <canvas class="cam" id="cam" width="1280" height="720"></canvas>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <!-- Foreground Box: Clean Straight Monument ("SHUBHDEEP") + Mounds -->
+    <div class="fg" id="fg">
+      <div class="word" id="big-word" aria-label="Shubhdeep">
+        <span id="big-word-span"></span>
+      </div>
+      <img
+        class="mounds mound-l"
+        id="mound-l"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"
+        crossorigin="anonymous"
+        alt=""
+      >
+      <img
+        class="mounds mound-r"
+        id="mound-r"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"
+        crossorigin="anonymous"
+        alt=""
+      >
+    </div>
+
+    <!-- Header / Nav -->
+    <header id="header">
+      <a href="#top" class="logo" id="logo" data-go="0" aria-label="Shubhdeep Chhetri home">
+        <svg viewBox="0 0 56 56" width="100%" height="100%" fill="none">
+          <circle cx="28" cy="28" r="26" stroke="#F4F4F5" stroke-width="1.6" />
+          <circle cx="28" cy="28" r="21" stroke="#F4F4F5" stroke-width="0.8" stroke-dasharray="1.5 3" />
+          <path d="M28 13c3.5 4.8 6.5 8.2 6.5 13a6.5 6.5 0 1 1-13 0c0-3.2 1.8-6.4 4.2-9.2-.4 2.4.8 4.2 2.3 4.8-.8-2.8-.5-5.6 0-8.6z" fill="#F4F4F5" />
+          <line x1="17" y1="41" x2="39" y2="41" stroke="#F4F4F5" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="20" y1="45" x2="36" y2="45" stroke="#F4F4F5" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#overview" data-go="0" data-scramble="Overview">Overview</a></li>
+        <li><a href="#tech" data-go="1" data-scramble="Tech Stack">Tech Stack</a></li>
+        <li><a href="https://github.com/chhetrishubhdeep-create" target="_blank" rel="noopener noreferrer" data-scramble="GitHub ↗">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/shubhdeep-chhetri-42714b425/" target="_blank" rel="noopener noreferrer" data-scramble="LinkedIn ↗">LinkedIn ↗</a></li>
+        <li><button type="button" data-open-contact data-scramble="Contact">Contact</button></li>
+      </ul>
+
+      <div class="header-right">
+        <button type="button" class="contact-pill" data-open-contact>
+          <span data-scramble="Get in Touch">Get in Touch</span>
+        </button>
+        <button type="button" class="menu-btn" id="menu-btn" data-open-contact aria-label="Open Contact & Links">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Left Glyph Column -->
+    <div class="glyphs" id="glyphs" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.4"/><line x1="4.5" y1="5" x2="11.5" y2="5" stroke="currentColor" stroke-width="1.4"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,8 8,14 2,8" stroke="currentColor" stroke-width="1.4"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><line x1="8" y1="3" x2="8" y2="13" stroke="currentColor" stroke-width="1.4"/><line x1="3" y1="8" x2="13" y2="8" stroke="currentColor" stroke-width="1.4"/></svg>
+      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="3.2" r="1.2"/><circle cx="8" cy="12.8" r="1.2"/><circle cx="3.2" cy="8" r="1.2"/><circle cx="12.8" cy="8" r="1.2"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><line x1="3.8" y1="3.8" x2="12.2" y2="12.2" stroke="currentColor" stroke-width="1.2"/><line x1="12.2" y1="3.8" x2="3.8" y2="12.2" stroke="currentColor" stroke-width="1.2"/></svg>
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7z"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><polygon points="8,2.5 14,13.5 2,13.5" stroke="currentColor" stroke-width="1.3"/><line x1="5.2" y1="10" x2="10.8" y2="10" stroke="currentColor" stroke-width="1.3"/></svg>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">Scroll / Swipe ↓</div>
+
+    <!-- Hero Section (State 1) -->
+    <section class="h1" id="h1-sec">
+      <div class="hero-title-wrap" id="hero-title-wrap">
+        <h1 class="hero-title" id="hero-title" aria-label="Shubhdeep Chhetri — Data Science & Cybersecurity"></h1>
+        <div class="hero-title-line" id="hero-title-line"></div>
+      </div>
+
+      <p class="hero-body" id="hero-body">
+        <span>Currently in 1st Year — Data Science &amp; Cybersecurity at Inspiria Knowledge Campus, Siliguri, Darjeeling.</span>
+      </p>
+
+      <button type="button" class="video-card" id="video-card" data-go="1" aria-label="Explore Tech Section">
+        <svg id="play" viewBox="0 0 24 24" fill="none">
+          <path d="M7 4L19 12L7 20Z" stroke="#F4F4F5" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="captions">
+        <div class="cap cap-1">
+          <div class="mi" id="cap-mi-1">
+            <span class="cap-num">01</span>
+            <span class="cap-text">Data Science,<br>analytics &amp; models.</span>
+          </div>
+        </div>
+        <div class="cap cap-2">
+          <div class="mi" id="cap-mi-2">
+            <span class="cap-num">02</span>
+            <span class="cap-text">Cybersecurity,<br>network defense.</span>
+          </div>
+        </div>
+        <div class="cap cap-3">
+          <div class="mi" id="cap-mi-3">
+            <span class="cap-num">03</span>
+            <span class="cap-text">1st Year Student,<br>Inspiria Campus.</span>
+          </div>
+        </div>
+        <div class="cap cap-4">
+          <div class="mi" id="cap-mi-4">
+            <span class="cap-num">04</span>
+            <span class="cap-text">Siliguri, Darjeeling,<br>West Bengal.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 (State 2 - Tech Backdrop & Tech Cards) -->
+    <section class="s2" id="s2-sec">
+      <h2 class="s2-title s2-el" id="s2-title">
+        Forging data<br>into resilient<br>cyber defense.
+      </h2>
+
+      <div class="s2-para s2-el" id="s2-para">
+        <p>
+          I’m <strong>Shubhdeep Chhetri</strong>, currently in my <strong>1st Year</strong> studying <strong>Data Science and Cybersecurity</strong> at <strong>Inspiria Knowledge Campus, Siliguri, Darjeeling</strong>. Focused on statistical computing, Linux systems, and defensive security architecture.
+        </p>
+        <span class="s2-campus-tag">Inspiria Knowledge Campus • Siliguri, Darjeeling</span>
+        <div class="s2-social-row">
+          <a class="s2-social-link" href="https://github.com/chhetrishubhdeep-create" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="s2-social-link" href="https://www.linkedin.com/in/shubhdeep-chhetri-42714b425/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <button type="button" class="s2-social-link" data-open-contact>Email Me</button>
+        </div>
+      </div>
+
+      <button type="button" class="s2-arrow s2-el" id="s2-arrow" data-open-contact aria-label="Contact Shubhdeep Chhetri">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+          <line x1="3" y1="23" x2="23" y2="3" stroke="#F4F4F5" stroke-width="1.5" />
+          <polyline points="8,3 23,3 23,18" stroke="#F4F4F5" stroke-width="1.5" fill="none" />
+        </svg>
+        <span class="s2-arrow-label">shubhdeep.c.1926@inspiria.edu.in</span>
+      </button>
+
+      <div class="cards-row">
+        <a class="p-card c1 s2-el" id="card-1" href="https://github.com/chhetrishubhdeep-create" target="_blank" rel="noopener noreferrer">
+          <div class="p-card-img"></div>
+          <div class="p-card-meta">
+            <span class="p-card-sub">Data Science • Python</span>
+            <span class="p-card-label">Anomaly Detection</span>
+          </div>
+        </a>
+
+        <a class="p-card c2 s2-el" id="card-2" href="https://github.com/chhetrishubhdeep-create" target="_blank" rel="noopener noreferrer">
+          <div class="p-card-img"></div>
+          <div class="p-card-meta">
+            <span class="p-card-sub">Cybersecurity • Linux</span>
+            <span class="p-card-label">Packet Analysis</span>
+          </div>
+        </a>
+
+        <a class="p-card c3 s2-el" id="card-3" href="https://www.linkedin.com/in/shubhdeep-chhetri-42714b425/" target="_blank" rel="noopener noreferrer">
+          <div class="p-card-img"></div>
+          <div class="p-card-meta">
+            <span class="p-card-sub">Infrastructure • SQL</span>
+            <span class="p-card-label">Server Security</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shatter Impact Flash -->
+  <div class="shatter-impact-flash" id="shatter-impact-flash" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       REALISTIC SHINOBI AI SENTINEL ("LIMITLESS") HANGING ON SIDE WALL
+  ========================================================= -->
+  <button type="button" class="limitless-hang-anchor wall-top-right" id="limitless-anchor" aria-label="Summon LIMITLESS Real Ninja AI">
+    <div class="ninja-rope" id="ninja-rope"></div>
+    <div class="ninja-hang-rig">
+      <!-- Realistic Wall-Clinging Shinobi Warrior with Sheathed Back Katana, Tekko Gauntlets, Tabi Boots & Red Eyes -->
+      <svg width="104" height="148" viewBox="0 0 180 250" fill="none">
+        <defs>
+          <linearGradient id="realShinobiCloth" x1="35" y1="20" x2="145" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#273244"/>
+            <stop offset="35%" stop-color="#111622"/>
+            <stop offset="75%" stop-color="#07090F"/>
+            <stop offset="100%" stop-color="#020305"/>
+          </linearGradient>
+          <linearGradient id="realKatanaSheath" x1="25" y1="15" x2="150" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8"/>
+            <stop offset="45%" stop-color="#1E3A8A"/>
+            <stop offset="100%" stop-color="#05070C"/>
+          </linearGradient>
+          <linearGradient id="realSkinTone" x1="65" y1="45" x2="115" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2B996"/>
+            <stop offset="100%" stop-color="#8C6245"/>
+          </linearGradient>
+          <radialGradient id="wallShadowAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.38"/>
+            <stop offset="70%" stop-color="#09090B" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ambient Shadow Aura Behind Wall-Clinging Ninja -->
+        <ellipse cx="92" cy="128" rx="68" ry="102" fill="url(#wallShadowAura)"/>
+
+        <!-- Diagonal Katana Scabbard Strapped Across Back (Tsuka Hilt Reaching Over Right Shoulder) -->
+        <g>
+          <line x1="138" y1="18" x2="44" y2="178" stroke="#030508" stroke-width="9" stroke-linecap="round"/>
+          <line x1="138" y1="18" x2="44" y2="178" stroke="url(#realKatanaSheath)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Diamond Ito Hilt Wrapping -->
+          <line x1="138" y1="18" x2="118" y2="52" stroke="#E0F2FE" stroke-width="4.5" stroke-dasharray="3 2.5"/>
+          <!-- Tsuba Guard -->
+          <ellipse cx="116" cy="55" rx="11" ry="3.8" transform="rotate(-58 116 55)" fill="#38BDF8" stroke="#09090B" stroke-width="1.2"/>
+        </g>
+
+        <!-- Billowing Scarf & Headband Tails -->
+        <path d="M68 62 C36 68, 16 96, 8 134 C28 116, 48 96, 72 86 Z" fill="#0B1120" stroke="#1D4ED8" stroke-width="1.4"/>
+        <path d="M72 44 C42 40, 20 58, 6 82" stroke="#1E3A8A" stroke-width="5" stroke-linecap="round"/>
+        <path d="M72 44 C42 40, 20 58, 6 82" stroke="#38BDF8" stroke-width="1.3" stroke-linecap="round"/>
+
+        <!-- Realistic Crouched / Wall-Perching Human Legs & Tabi Boots -->
+        <!-- Back Leg Anchored Against Side Wall -->
+        <path d="M98 134 L144 156 L136 208 L114 206 L120 168 L90 154 Z" fill="url(#realShinobiCloth)" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M136 208 L152 216 L134 222 L114 206 Z" fill="#04060A" stroke="#38BDF8" stroke-width="1.4"/>
+
+        <!-- Front Bent Leg with Suneate Shin Armor -->
+        <path d="M74 134 L48 176 L62 224 L82 222 L72 180 L94 148 Z" fill="url(#realShinobiCloth)" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M51 188 L73 190 M54 202 L76 204 M57 214 L79 216" stroke="#38BDF8" stroke-width="1.8"/>
+        <path d="M62 224 L46 236 L84 236 L82 222 Z" fill="#04060A" stroke="#38BDF8" stroke-width="1.5"/>
+
+        <!-- Muscular Human Torso, Chainmail & Layered Shinobi Gi -->
+        <path d="M66 68 L116 68 L108 138 L72 138 Z" fill="url(#realShinobiCloth)" stroke="#38BDF8" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Shoulder Pauldrons -->
+        <path d="M56 68 Q70 60 76 76 L60 94 Q50 82 56 68 Z" fill="#0A0F1C" stroke="#38BDF8" stroke-width="1.3"/>
+        <path d="M126 68 Q112 60 106 76 L122 94 Q132 82 126 68 Z" fill="#0A0F1C" stroke="#38BDF8" stroke-width="1.3"/>
+        <!-- V-Neck Gi & Kusari Mesh -->
+        <polygon points="78,68 91,96 104,68" fill="#05070D" stroke="#2563EB" stroke-width="1.2"/>
+        <path d="M74 68 L91 102 L108 68" stroke="#E0F2FE" stroke-width="1.8" fill="none"/>
+
+        <!-- Tactical Obi Belt & Kunai Pouch -->
+        <rect x="71" y="122" width="38" height="14" rx="2.5" fill="#070A12" stroke="#38BDF8" stroke-width="1.4"/>
+        <rect x="75" y="119" width="10" height="19" rx="2" fill="#0F172A" stroke="#E0F2FE" stroke-width="1.2"/>
+
+        <!-- Left Arm Gripping Grappling Line Above -->
+        <path d="M66 74 L56 42 L88 14" stroke="#0B0F1A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M66 74 L56 42 L88 14" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <line x1="60" y1="44" x2="78" y2="24" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- Right Arm Braced Against Side Wall -->
+        <path d="M116 74 L142 102 L152 132" stroke="#0B0F1A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M116 74 L142 102 L152 132" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+        <!-- Realistic Hooded Head, Metallic Hitai-ate & Glowing Red Eyes -->
+        <circle cx="91" cy="48" r="19" fill="url(#realShinobiCloth)" stroke="#38BDF8" stroke-width="1.5"/>
+        <rect x="73" y="35" width="36" height="7" rx="2" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+        <!-- Exposed Skin Eye Slit -->
+        <path d="M76 45 Q91 43 106 45 L104 52 Q91 50 78 52 Z" fill="url(#realSkinTone)"/>
+        <!-- Fierce Glowing Red Eyes -->
+        <g class="red-eye-glow">
+          <polygon points="79,47.5 87,49 85,51 79,50" fill="#EF4444"/>
+          <circle cx="84" cy="49.2" r="1.1" fill="#FFFFFF"/>
+          <polygon points="103,47.5 95,49 97,51 103,50" fill="#EF4444"/>
+          <circle cx="98" cy="49.2" r="1.1" fill="#FFFFFF"/>
+        </g>
+      </svg>
+      <div class="ninja-hang-badge"><span></span>LIMITLESS AI</div>
+    </div>
+  </button>
+
+  <!-- =========================================================
+       DARK SHADOW ECLIPSE + RED EYES ZOOM-IN OVERLAY
+  ========================================================= -->
+  <div class="shadow-eclipse-veil" id="shadow-eclipse-veil" aria-hidden="true"></div>
+
+  <div class="red-eyes-zoom-overlay" id="red-eyes-overlay" aria-hidden="true">
+    <div class="eyes-speed-lines"></div>
+    <div class="red-eyes-closeup-box" id="red-eyes-box">
+      <svg width="100%" viewBox="0 0 600 220" fill="none">
+        <defs>
+          <radialGradient id="crimsonIris" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="22%" stop-color="#FCA5A5"/>
+            <stop offset="55%" stop-color="#EF4444"/>
+            <stop offset="85%" stop-color="#991B1B"/>
+            <stop offset="100%" stop-color="#09090B"/>
+          </radialGradient>
+          <filter id="extremeRedGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="10" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <path d="M20 35 Q300 5 580 35 L550 185 Q300 165 50 185 Z" fill="#06080F" stroke="#1E3A8A" stroke-width="2"/>
+        <path d="M40 28 Q300 4 560 28 L552 54 Q300 32 48 54 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+
+        <g filter="url(#extremeRedGlow)">
+          <path d="M95 106 Q165 76 245 112 Q175 138 95 106 Z" fill="#180507" stroke="#EF4444" stroke-width="3"/>
+          <circle cx="172" cy="108" r="22" fill="url(#crimsonIris)"/>
+          <circle cx="172" cy="108" r="7" fill="#09090B"/>
+          <circle cx="172" cy="108" r="14" stroke="#09090B" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="65" y1="108" x2="275" y2="108" stroke="#FCA5A5" stroke-width="2.2" opacity="0.85"/>
+        </g>
+
+        <g filter="url(#extremeRedGlow)">
+          <path d="M505 106 Q435 76 355 112 Q425 138 505 106 Z" fill="#180507" stroke="#EF4444" stroke-width="3"/>
+          <circle cx="428" cy="108" r="22" fill="url(#crimsonIris)"/>
+          <circle cx="428" cy="108" r="7" fill="#09090B"/>
+          <circle cx="428" cy="108" r="14" stroke="#09090B" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="325" y1="108" x2="535" y2="108" stroke="#FCA5A5" stroke-width="2.2" opacity="0.85"/>
+        </g>
+
+        <path d="M90 82 L252 104" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M510 82 L348 104" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="red-eyes-caption">LIMITLESS // SHADOW GAZE LOCKED</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PREMIUM TEMPERED GLASS SHATTER OVERLAY (WHEN SHURIKEN HITS SCREEN)
+  ========================================================= -->
+  <div class="glass-flash-burst" id="glass-flash-burst" aria-hidden="true"></div>
+
+  <div class="glass-shatter-overlay" id="glass-shatter-overlay" aria-hidden="true">
+    <svg class="glass-shatter-svg" viewBox="0 0 1440 810" preserveAspectRatio="none" fill="none">
+      <defs>
+        <radialGradient id="glassCraterGlow" cx="34%" cy="50%" r="48%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+          <stop offset="12%" stop-color="#BAE6FD" stop-opacity="0.48"/>
+          <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="glassShardSheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+          <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Impact Crater Glow Around Shuriken Strike Point (490, 405) -->
+      <circle cx="490" cy="405" r="520" fill="url(#glassCraterGlow)"/>
+
+      <!-- Translucent Faceted Tempered Glass Shards -->
+      <polygon points="490,405 320,240 460,180" fill="url(#glassShardSheen)"/>
+      <polygon points="490,405 640,220 790,320" fill="url(#glassShardSheen)"/>
+      <polygon points="490,405 740,520 560,640" fill="url(#glassShardSheen)"/>
+      <polygon points="490,405 260,540 220,380" fill="url(#glassShardSheen)"/>
+
+      <!-- Primary Jagged Radial Fracture Lines Extending Across the Display -->
+      <g stroke="#E0F2FE" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="490,405 420,330 320,240 190,110 40,0" stroke-width="2.4" opacity="0.92"/>
+        <polyline points="490,405 475,290 460,180 490,70 520,0" stroke-width="2.1" opacity="0.88"/>
+        <polyline points="490,405 565,310 640,220 780,95 920,0" stroke-width="2.5" opacity="0.95"/>
+        <polyline points="490,405 630,365 790,320 1060,245 1440,140" stroke-width="2.2" opacity="0.86"/>
+        <polyline points="490,405 650,435 840,465 1140,515 1440,560" stroke-width="2.0" opacity="0.84"/>
+        <polyline points="490,405 615,465 740,520 960,670 1180,810" stroke-width="2.4" opacity="0.90"/>
+        <polyline points="490,405 525,520 560,640 610,735 650,810" stroke-width="2.1" opacity="0.85"/>
+        <polyline points="490,405 415,530 340,660 270,745 210,810" stroke-width="2.3" opacity="0.92"/>
+        <polyline points="490,405 375,470 260,540 120,635 0,720" stroke-width="2.2" opacity="0.88"/>
+        <polyline points="490,405 355,392 220,380 95,355 0,330" stroke-width="2.0" opacity="0.84"/>
+      </g>
+
+      <!-- Concentric Spiderweb Shockwave Rings -->
+      <g stroke="#BAE6FD" fill="none" opacity="0.72">
+        <polygon points="445,365 482,348 532,360 552,395 545,422 522,445 488,452 448,438 430,402" stroke-width="1.8"/>
+        <polygon points="390,315 470,275 585,295 645,375 635,438 585,500 505,525 405,495 360,400" stroke-width="1.4"/>
+        <polygon points="315,240 460,180 655,215 785,320 770,465 695,565 555,635 355,610 245,445" stroke-width="1.1"/>
+      </g>
+
+      <!-- Embedded Spinning Shuriken Lodged in the Cracked Glass Center -->
+      <g transform="translate(490, 405)">
+        <circle cx="0" cy="0" r="24" fill="#09090B" opacity="0.75"/>
+        <path d="M0 -42 L10 -10 L42 0 L10 10 L0 42 L-10 10 L-42 0 L-10 -10 Z" fill="#E0F2FE" stroke="#09090B" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="8" fill="#09090B" stroke="#38BDF8" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       LIMITLESS ACTIVE STAGE:
+       REALISTIC HUMAN-PROPORTIONED NINJA STANDING ON THE SIDE SCREEN
+       WITH SHEATHED BACK KATANA, BLUE-BLACK AURA & GLOWING RED EYES
+  ========================================================= -->
+  <div class="limitless-stage" id="limitless-stage" aria-hidden="true">
+    <div class="ninja-attitude-bubble" id="ninja-attitude-bubble">
+      <div class="ninja-attitude-kicker">LIMITLESS // SHADOW SENTINEL</div>
+      <div class="ninja-attitude-quote" id="ninja-attitude-quote">“Your screen couldn’t stop my steel. Speak—what do you want?”</div>
+    </div>
+
+    <div class="ninja-side-warrior" id="ninja-side-warrior">
+      <div class="ninja-blue-black-aura"></div>
+
+      <svg class="warrior-svg" id="warrior-svg" viewBox="0 0 320 520" fill="none">
+        <defs>
+          <linearGradient id="humanArmor" x1="80" y1="80" x2="240" y2="480" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="35%" stop-color="#0B0F1A"/>
+            <stop offset="75%" stop-color="#05070D"/>
+            <stop offset="100%" stop-color="#020305"/>
+          </linearGradient>
+          <linearGradient id="blueBlackAuraGrad" x1="160" y1="20" x2="160" y2="510" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#1D4ED8" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#020617" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="katanaAuraEdge" x1="20" y1="40" x2="260" y2="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="30%" stop-color="#38BDF8"/>
+            <stop offset="70%" stop-color="#1E3A8A"/>
+            <stop offset="100%" stop-color="#09090B"/>
+          </linearGradient>
+          <linearGradient id="flameBladeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="45%" stop-color="#F97316"/>
+            <stop offset="85%" stop-color="#EF4444"/>
+            <stop offset="100%" stop-color="#1D4ED8"/>
+          </linearGradient>
+          <linearGradient id="humanSkin" x1="130" y1="68" x2="190" y2="92" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2B996"/>
+            <stop offset="100%" stop-color="#9A6D4E"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Blue-Black Chakra Flame Wisps -->
+        <path d="M96 490 Q74 360 92 240 Q76 160 112 88 Q96 170 114 250 Q98 370 116 490 Z" fill="url(#blueBlackAuraGrad)" opacity="0.55"/>
+        <path d="M224 490 Q246 360 228 240 Q244 160 208 88 Q224 170 206 250 Q222 370 204 490 Z" fill="url(#blueBlackAuraGrad)" opacity="0.55"/>
+
+        <!-- Back Scabbard (Saya) Strapped Across Spine -->
+        <g id="back-scabbard">
+          <line x1="226" y1="68" x2="88" y2="274" stroke="#030508" stroke-width="11" stroke-linecap="round"/>
+          <line x1="226" y1="68" x2="88" y2="274" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>
+          <line x1="194" y1="116" x2="210" y2="126" stroke="#38BDF8" stroke-width="3"/>
+        </g>
+
+        <!-- Billowing Torn Shinobi Cloak & Headband Tails -->
+        <path d="M124 102 C68 112, 34 168, 16 238 C46 218, 78 192, 122 178 Z" fill="#070A12" stroke="#1D4ED8" stroke-width="1.6"/>
+        <path d="M134 72 C84 62, 46 82, 18 112" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+        <path d="M134 72 C84 62, 46 82, 18 112" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M136 80 C92 78, 56 102, 32 132" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Muscular Legs & Tabi Boots -->
+        <path d="M122 252 L98 380 L88 492 L124 494 L144 374 L160 296 L176 374 L196 494 L232 492 L222 380 L198 252 Z"
+              fill="url(#humanArmor)" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M114 335 Q132 346 144 334 M176 334 Q188 346 206 335" stroke="#38BDF8" stroke-width="1.3" opacity="0.65" fill="none"/>
+        <path d="M95 392 L128 398 M93 412 L127 418 M91 432 L126 438 M90 452 L125 458" stroke="#38BDF8" stroke-width="2.2"/>
+        <path d="M192 398 L225 392 M193 418 L227 412 M194 438 L229 432 M195 458 L230 452" stroke="#38BDF8" stroke-width="2.2"/>
+        <path d="M88 492 L68 510 L124 510 L124 494 Z" fill="#030508" stroke="#38BDF8" stroke-width="1.8"/>
+        <path d="M232 492 L252 510 L196 510 L196 494 Z" fill="#030508" stroke="#38BDF8" stroke-width="1.8"/>
+
+        <!-- Athletic Torso & Layered Armor -->
+        <path d="M104 114 L216 114 L198 254 L122 254 Z" fill="url(#humanArmor)" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M122 148 Q160 162 198 148" stroke="#1D4ED8" stroke-width="1.6" fill="none"/>
+        <path d="M132 178 Q160 186 188 178 M135 198 Q160 205 185 198" stroke="#1E3A8A" stroke-width="1.4" fill="none"/>
+        <path d="M92 114 Q116 102 126 126 L100 156 Q86 136 92 114 Z" fill="#090D16" stroke="#38BDF8" stroke-width="1.6"/>
+        <path d="M228 114 Q204 102 194 126 L220 156 Q234 136 228 114 Z" fill="#090D16" stroke="#38BDF8" stroke-width="1.6"/>
+        <polygon points="134,114 160,164 186,114" fill="#05070D" stroke="#2563EB" stroke-width="1.4"/>
+        <path d="M140 124 L180 124 M145 134 L175 134 M150 144 L170 144" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+        <path d="M128 114 L160 172 L192 114" stroke="#E0F2FE" stroke-width="2.4" fill="none"/>
+
+        <!-- Tactical Obi Sash Belt -->
+        <rect x="120" y="226" width="80" height="24" rx="3" fill="#070A12" stroke="#38BDF8" stroke-width="1.6"/>
+        <rect x="126" y="222" width="18" height="30" rx="2.5" fill="#0F172A" stroke="#E0F2FE" stroke-width="1.4"/>
+        <rect x="176" y="222" width="18" height="30" rx="2.5" fill="#0F172A" stroke="#E0F2FE" stroke-width="1.4"/>
+
+        <!-- Left Arm (Tosses Shuriken Slowly Upward at Finale!) -->
+        <g id="ninja-left-arm" style="transform-origin: 98px 126px;">
+          <path d="M98 126 L74 182 L106 218" stroke="#090D16" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M98 126 L74 182 L106 218" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="80" y1="186" x2="102" y2="212" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <!-- SWORD ARM + KATANA (STARTS SHEATHED ON BACK, THEN DRAWS OUT & STRIKES SHURIKEN!) -->
+        <g id="ninja-sword-group" style="transform-origin: 218px 132px; transform: rotate(96deg);">
+          <path d="M220 126 L248 176 L214 206" stroke="#090D16" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M220 126 L248 176 L214 206" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="242" y1="180" x2="220" y2="200" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Katana Hilt & Handguard -->
+          <line x1="226" y1="220" x2="196" y2="188" stroke="#09090B" stroke-width="8" stroke-linecap="round"/>
+          <line x1="226" y1="220" x2="196" y2="188" stroke="#E0F2FE" stroke-width="3" stroke-dasharray="3 2.5"/>
+          <ellipse cx="194" cy="186" rx="13" ry="4.5" transform="rotate(-42 194 186)" fill="#38BDF8" stroke="#09090B" stroke-width="1.4"/>
+
+          <!-- Razor Katana Blade -->
+          <path class="sword-aura-blade" d="M192 184 L46 28 L36 22 L42 34 L186 190 Z" fill="url(#katanaAuraEdge)" stroke="#FFFFFF" stroke-width="1.4"/>
+
+          <!-- Ignited Flames Along Katana Blade -->
+          <g id="sword-flames-group">
+            <path class="sword-flame-tongue" d="M170 162 Q145 125 130 132 Q122 102 102 108 Q92 75 72 82 Q60 48 40 30 Q68 38 86 64 Q108 68 122 94 Q146 102 170 162 Z" fill="url(#flameBladeGrad)"/>
+            <path class="sword-flame-tongue" d="M150 144 Q132 118 118 122 Q104 92 86 96 Q74 66 52 46 Q82 58 98 84 Q120 88 150 144 Z" fill="#FEF08A"/>
+          </g>
+        </g>
+
+        <!-- Realistic Head, Shinobi Cowl, Steel Headband & Glowing Red Eyes -->
+        <circle cx="160" cy="76" r="30" fill="url(#humanArmor)" stroke="#38BDF8" stroke-width="1.8"/>
+        <rect x="131" y="56" width="58" height="11" rx="2.5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+        <circle cx="137" cy="61.5" r="1.5" fill="#38BDF8"/>
+        <circle cx="183" cy="61.5" r="1.5" fill="#38BDF8"/>
+
+        <path d="M135 71 Q160 68 185 71 L181 83 Q160 80 139 83 Z" fill="url(#humanSkin)"/>
+        <path d="M137 72 L155 77" stroke="#09090B" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M183 72 L165 77" stroke="#09090B" stroke-width="3.2" stroke-linecap="round"/>
+
+        <g class="red-eye-glow">
+          <polygon points="140,75.5 154,77.5 151,80.5 140,79" fill="#EF4444"/>
+          <circle cx="148" cy="78.2" r="1.8" fill="#FFFFFF"/>
+          <polygon points="180,75.5 166,77.5 169,80.5 180,79" fill="#EF4444"/>
+          <circle cx="172" cy="78.2" r="1.8" fill="#FFFFFF"/>
+        </g>
+
+        <path d="M134 84 Q160 92 186 84" stroke="#2563EB" stroke-width="1.6" fill="none"/>
+        <path d="M140 94 Q160 100 180 94" stroke="#1E3A8A" stroke-width="1.4" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SWORD CUTTING FLAME + BLUE-BLACK SLASH ARC OVERLAY -->
+  <svg class="sword-slash-overlay" id="sword-slash-overlay" viewBox="0 0 1440 810" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="slashFlameArc" x1="1200" y1="540" x2="120" y2="90" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#09090B"/>
+        <stop offset="28%" stop-color="#1D4ED8"/>
+        <stop offset="55%" stop-color="#38BDF8"/>
+        <stop offset="78%" stop-color="#F97316"/>
+        <stop offset="100%" stop-color="#FEF08A"/>
+      </linearGradient>
+    </defs>
+    <path id="slash-arc-path" d="M 1180 560 Q 740 240 90 105 Q 690 310 1160 610 Z" fill="url(#slashFlameArc)"/>
+  </svg>
+
+  <!-- Thrown Shuriken Projectile -->
+  <svg class="thrown-shuriken-projectile" id="thrown-shuriken" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <path d="M50 2 L62 38 L98 50 L62 62 L50 98 L38 62 L2 50 L38 38 Z" fill="#E0F2FE" stroke="#09090B" stroke-width="2"/>
+    <circle cx="50" cy="50" r="11" fill="#09090B" stroke="#38BDF8" stroke-width="2.5"/>
+  </svg>
+
+  <!-- SHURIKEN (NINJA STAR) ZOOM-IN CHAT PORTAL -->
+  <div class="shuriken-portal-wrap" id="shuriken-portal-wrap">
+    <div class="shuriken-chat-star" id="shuriken-chat-star" role="dialog" aria-modal="true" aria-label="LIMITLESS Ninja AI Chat">
+      <svg class="shuriken-blade-bg" id="shuriken-blade-bg" viewBox="0 0 400 400" fill="none">
+        <defs>
+          <linearGradient id="bladeGrad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95"/>
+            <stop offset="50%" stop-color="#1E3A8A" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#05070D" stop-opacity="0.98"/>
+          </linearGradient>
+        </defs>
+        <path d="M200 4 L242 158 L396 200 L242 242 L200 396 L158 242 L4 200 L158 158 Z" fill="url(#bladeGrad)" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="200" cy="200" r="128" fill="#060811" stroke="#38BDF8" stroke-width="2"/>
+      </svg>
+
+      <div class="shuriken-chat-core">
+        <div class="sc-header">
+          <div class="sc-title-group">
+            <svg class="sc-shuriken-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" fill="#38BDF8"/>
+              <circle cx="12" cy="12" r="2.5" fill="#060811"/>
+            </svg>
+            <div>
+              <div class="sc-name">LIMITLESS</div>
+              <div class="sc-sub">Shubhdeep’s Shadow Shinobi AI</div>
+            </div>
+          </div>
+          <button type="button" class="sc-close-btn" id="close-limitless-btn">Finish &amp; Slash ✕</button>
+        </div>
+
+        <div class="sc-messages" id="sc-messages"></div>
+
+        <div class="sc-chips" id="sc-chips">
+          <button type="button" class="sc-chip" data-q="Who is Shubhdeep?">Who is Shubhdeep?</button>
+          <button type="button" class="sc-chip" data-q="Skills & Tech Stack">Tech Stack</button>
+          <button type="button" class="sc-chip" data-q="College & Location">Campus</button>
+          <button type="button" class="sc-chip" data-q="Contact & GitHub">Contact</button>
+        </div>
+
+        <form class="sc-input-bar" id="sc-form">
+          <input type="text" id="sc-input" placeholder="Speak to LIMITLESS..." autocomplete="off" required>
+          <button type="submit">Strike</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Contact Modal -->
+  <div class="contact-modal-wrap" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-heading">
+    <div class="contact-box">
+      <div class="cb-top">
+        <div>
+          <div class="cb-kicker">Direct Channel • 1st Year Data Science &amp; Cybersecurity</div>
+          <h3 class="cb-title" id="contact-heading">Contact Shubhdeep Chhetri</h3>
+        </div>
+        <button type="button" class="cb-close" id="close-modal" aria-label="Close contact dialog">✕</button>
+      </div>
+
+      <div class="cb-info-row">
+        <div class="cb-info-card">
+          <span>Institution &amp; Program</span>
+          <strong>1st Year — Data Science &amp; Cybersecurity, Inspiria Knowledge Campus, Siliguri, Darjeeling</strong>
+        </div>
+        <div class="cb-info-card">
+          <span>Official Contact Email</span>
+          <strong>shubhdeep.c.1926@inspiria.edu.in</strong>
+          <button type="button" class="copy-btn" id="copy-email">Copy Email Address</button>
+        </div>
+      </div>
+
+      <div class="cb-links-bar">
+        <a class="cb-ext-link" href="https://github.com/chhetrishubhdeep-create" target="_blank" rel="noopener noreferrer">GitHub (@chhetrishubhdeep-create) ↗</a>
+        <a class="cb-ext-link" href="https://www.linkedin.com/in/shubhdeep-chhetri-42714b425/" target="_blank" rel="noopener noreferrer">LinkedIn (Shubhdeep Chhetri) ↗</a>
+      </div>
+
+      <form class="cb-form" id="contact-form">
+        <div class="cb-grid">
+          <input type="text" id="f-name" placeholder="Your Name" required>
+          <input type="email" id="f-email" placeholder="Your Email" required>
+        </div>
+        <input type="text" id="f-subject" placeholder="Subject (e.g. Project Collaboration / Hackathon)" required>
+        <textarea id="f-msg" placeholder="Write your message for Shubhdeep Chhetri..." required></textarea>
+        <button type="submit" class="cb-submit">Send Email to Shubhdeep Chhetri →</button>
+        <div class="cb-status" id="cb-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('stage');
+  const plateH1 = document.getElementById('plate-h1');
+  const plateS2 = document.getElementById('plate-s2');
+  const camCanvas = document.getElementById('cam');
+  const camCtx = camCanvas.getContext('2d', { alpha: false });
+  const moundL = document.getElementById('mound-l');
+  const moundR = document.getElementById('mound-r');
+  const fg = document.getElementById('fg');
+  const bigWord = document.getElementById('big-word');
+  const bigWordSpan = document.getElementById('big-word-span');
+
+  const VIDEO_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261123_061238_19527355-b1cd-46dc-b72e-6eb7e0efd788.mp4';
+  const CONTACT_EMAIL = 'shubhdeep.c.1926@inspiria.edu.in';
+
+  const QOUT   = 'cubic-bezier(.25,1,.5,1)';
+  const COUT   = 'cubic-bezier(.33,1,.68,1)';
+  const EXPO   = 'cubic-bezier(.19,1,.22,1)';
+  const CIN    = 'cubic-bezier(.32,0,.67,0)';
+  const SPRING = 'cubic-bezier(.22, 1.28, .36, 1)';
+
+  let currentState = 0;
+  let locked = true;
+  let activeAnims = [];
+
+  function trackAnim(anim) {
+    if (anim) activeAnims.push(anim);
+    return anim;
+  }
+
+  function commitAndClearAnims() {
+    activeAnims.forEach(a => {
+      try {
+        a.commitStyles();
+        a.cancel();
+      } catch (_) {}
+    });
+    activeAnims = [];
+  }
+
+  /* =========================================================
+     WEB AUDIO API — NINJA, RED-EYE ZOOM, REALISTIC GLASS SHATTER,
+     KATANA DRAW + DEFLECT SLASH & CRACKLING FIRE SFX
+  ========================================================= */
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playNinjaDropSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const bufferSize = ctx.sampleRate * 0.45;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.exponentialRampToValueAtTime(220, now + 0.42);
+    filter.Q.value = 1.8;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.26, now + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+
+    const osc = ctx.createOscillator();
+    const thudGain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(135, now + 0.34);
+    osc.frequency.exponentialRampToValueAtTime(36, now + 0.56);
+
+    thudGain.gain.setValueAtTime(0.001, now + 0.34);
+    thudGain.gain.linearRampToValueAtTime(0.38, now + 0.36);
+    thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+    osc.connect(thudGain);
+    thudGain.connect(ctx.destination);
+    osc.start(now + 0.34);
+    osc.stop(now + 0.6);
+  }
+
+  function playRedEyeZoomSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const sub = ctx.createOscillator();
+    const subG = ctx.createGain();
+    sub.type = 'sawtooth';
+    sub.frequency.setValueAtTime(95, now);
+    sub.frequency.exponentialRampToValueAtTime(32, now + 0.68);
+    subG.gain.setValueAtTime(0.001, now);
+    subG.gain.linearRampToValueAtTime(0.28, now + 0.08);
+    subG.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+    sub.connect(subG);
+    subG.connect(ctx.destination);
+    sub.start(now);
+    sub.stop(now + 0.75);
+
+    const ring = ctx.createOscillator();
+    const ringG = ctx.createGain();
+    ring.type = 'sine';
+    ring.frequency.setValueAtTime(620, now);
+    ring.frequency.exponentialRampToValueAtTime(1880, now + 0.55);
+    ringG.gain.setValueAtTime(0.001, now);
+    ringG.gain.linearRampToValueAtTime(0.14, now + 0.14);
+    ringG.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+    ring.connect(ringG);
+    ringG.connect(ctx.destination);
+    ring.start(now);
+    ring.stop(now + 0.65);
+  }
+
+  /* Realistic Tempered Glass Shatter + Cascading Crystal Shard Tinkle SFX */
+  function playRealisticGlassShatterSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    // 1. Sharp Initial Impact Crack (High-Passed Noise Burst)
+    const crackLen = Math.floor(ctx.sampleRate * 0.42);
+    const crackBuf = ctx.createBuffer(1, crackLen, ctx.sampleRate);
+    const crackData = crackBuf.getChannelData(0);
+    for (let i = 0; i < crackLen; i++) {
+      const env = Math.pow(1 - i / crackLen, 2.6);
+      crackData[i] = (Math.random() * 2 - 1) * env;
+    }
+
+    const crackSrc = ctx.createBufferSource();
+    crackSrc.buffer = crackBuf;
+
+    const hpFilter = ctx.createBiquadFilter();
+    hpFilter.type = 'highpass';
+    hpFilter.frequency.setValueAtTime(2200, now);
+
+    const crackGain = ctx.createGain();
+    crackGain.gain.setValueAtTime(0.55, now);
+    crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+    crackSrc.connect(hpFilter);
+    hpFilter.connect(crackGain);
+    crackGain.connect(ctx.destination);
+    crackSrc.start(now);
+
+    // 2. Heavy Glass Pane Thud
+    const thud = ctx.createOscillator();
+    const thudG = ctx.createGain();
+    thud.type = 'triangle';
+    thud.frequency.setValueAtTime(190, now);
+    thud.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+    thudG.gain.setValueAtTime(0.42, now);
+    thudG.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    thud.connect(thudG);
+    thudG.connect(ctx.destination);
+    thud.start(now);
+    thud.stop(now + 0.25);
+
+    // 3. Cascading High-Frequency Crystalline Glass Shards Tinkles
+    const shardFreqs = [3420, 4680, 5890, 7120, 4150, 6340, 8240, 5190, 3890, 7650];
+    shardFreqs.forEach((freq, idx) => {
+      const delay = 0.02 + idx * 0.048 + Math.random() * 0.03;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + delay);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.88, now + delay + 0.14);
+
+      g.gain.setValueAtTime(0.001, now + delay);
+      g.gain.linearRampToValueAtTime(0.11 / (1 + idx * 0.15), now + delay + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + delay + 0.16);
+
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now + delay);
+      osc.stop(now + delay + 0.18);
+    });
+  }
+
+  function playShurikenRingSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    [1860, 2790, 4120].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = idx === 0 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + 0.32);
+
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.11 / (idx + 1), now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
+
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.48);
+    });
+  }
+
+  function playKatanaDeflectAndFireSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    // 1. Metallic Katana Draw + Clashing Steel Deflection Ping!
+    [2980, 4460, 6120].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = i === 0 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + 0.04);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.82, now + 0.65);
+      g.gain.setValueAtTime(0.18 / (i + 1), now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0006, now + 0.68);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now + 0.04);
+      osc.stop(now + 0.7);
+    });
+
+    // 2. Roaring Flame Sweep
+    const bufferSize = Math.floor(ctx.sampleRate * 0.72);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(340, now);
+    filter.frequency.exponentialRampToValueAtTime(2200, now + 0.22);
+    filter.frequency.exponentialRampToValueAtTime(190, now + 0.68);
+    filter.Q.value = 1.3;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.32, now + 0.16);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+  }
+
+  /* =========================================================
+     BUILD CLEAN STRAIGHT MONUMENT: "SHUBHDEEP" (NO CURVE, REFINED SIZE)
+  ========================================================= */
+  const MONUMENT_TEXT = 'SHUBHDEEP';
+  const wordLetters = [];
+
+  function buildMonumentWord() {
+    bigWordSpan.innerHTML = '';
+    wordLetters.length = 0;
+    for (const ch of MONUMENT_TEXT) {
+      const iEl = document.createElement('i');
+      iEl.textContent = ch;
+      bigWordSpan.appendChild(iEl);
+      wordLetters.push(iEl);
+    }
+  }
+  buildMonumentWord();
+
+  bigWord.addEventListener('mouseenter', () => {
+    if (prefersReducedMotion || currentState !== 0) return;
+    wordLetters.forEach((ltr, idx) => {
+      ltr.animate(
+        [
+          { transform: 'translate3d(0, 0, 0)' },
+          { transform: 'translate3d(0, -14px, 0)', offset: 0.42 },
+          { transform: 'translate3d(0, 0, 0)' }
+        ],
+        {
+          delay: idx * 24,
+          duration: 540,
+          easing: 'cubic-bezier(.22, 1, .36, 1)'
+        }
+      );
+    });
+  });
+
+  /* =========================================================
+     BUILD PER-CHARACTER 3D HERO TITLE:
+     "SHUBHDEEP CHHETRI — DATA SCIENCE & CYBERSECURITY"
+  ========================================================= */
+  const heroTitleEl = document.getElementById('hero-title');
+  const heroTitleLine = document.getElementById('hero-title-line');
+  const HERO_NAME_TEXT = 'SHUBHDEEP CHHETRI';
+  const HERO_ROLE_TEXT = ' — DATA SCIENCE & CYBERSECURITY';
+  const heroCharSpans = [];
+
+  function buildHeroTitleChars() {
+    heroTitleEl.innerHTML = '';
+    heroCharSpans.length = 0;
+
+    const addSegment = (str, isAccent) => {
+      for (const ch of str) {
+        const span = document.createElement('span');
+        span.className = 'h-char' + (ch === ' ' ? ' space' : '') + (isAccent ? ' h-accent' : '');
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        heroTitleEl.appendChild(span);
+        heroCharSpans.push(span);
+      }
+    };
+
+    addSegment(HERO_NAME_TEXT, false);
+    addSegment(HERO_ROLE_TEXT, true);
+  }
+  buildHeroTitleChars();
+
+  heroTitleEl.addEventListener('mouseenter', () => {
+    if (prefersReducedMotion) return;
+    heroCharSpans.forEach((sp, i) => {
+      sp.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' },
+          { transform: 'translate3d(0, -6px, 0) scale3d(1.1, 1.1, 1)', offset: 0.45 },
+          { transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' }
+        ],
+        {
+          delay: i * 14,
+          duration: 440,
+          easing: SPRING
+        }
+      );
+    });
+  });
+
+  /* =========================================================
+     TEXT SCRAMBLE / CIPHER DECODER ENGINE
+  ========================================================= */
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#$%&*@';
+
+  function scrambleText(el, finalText, duration = 600) {
+    if (!el || prefersReducedMotion) return;
+    const len = finalText.length;
+    const start = performance.now();
+
+    function frame(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const lockedCount = Math.floor(progress * len);
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        const ch = finalText[i];
+        if (ch === ' ' || ch === '—' || ch === '&' || ch === '.' || ch === ',') {
+          out += ch;
+        } else if (i < lockedCount) {
+          out += ch;
+        } else {
+          out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }
+      }
+      el.textContent = out;
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = finalText;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll('[data-scramble]').forEach(el => {
+    const original = el.getAttribute('data-scramble');
+    el.addEventListener('mouseenter', () => {
+      if (!el.innerHTML.includes('<br>')) {
+        scrambleText(el, original, 380);
+      }
+    });
+  });
+
+  /* =========================================================
+     1. CYBER-GYROSCOPIC LOADING SEQUENCE
+  ========================================================= */
+  const bootLoader = document.getElementById('boot-loader');
+  const bootScramble = document.getElementById('boot-scramble');
+  const bootPct = document.getElementById('boot-pct');
+  const bootBarFill = document.getElementById('boot-bar-fill');
+  const bootLog = document.getElementById('boot-log');
+
+  const bootLogs = [
+    '> initializing neural_telemetry & packet_engine...',
+    '> verifying identity: SHUBHDEEP CHHETRI...',
+    '> igniting blue_black_chakra & LIMITLESS_AI...',
+    '> linking inspria_knowledge_campus [SILIGURI, DARJEELING]...',
+    '> clearance_verified // launching experience...'
+  ];
+
+  function runBootSequence() {
+    return new Promise((resolve) => {
+      if (prefersReducedMotion) {
+        bootLoader.classList.add('done');
+        return resolve();
+      }
+
+      const duration = 1750;
+      const start = performance.now();
+      const targetWord = 'SHUBHDEEP CHHETRI';
+      let lastLogIdx = -1;
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const pct = Math.round(eased * 100);
+
+        bootPct.innerHTML = String(pct).padStart(3, '0') + '<small>%</small>';
+        bootBarFill.style.transform = `scaleX(${eased.toFixed(4)})`;
+
+        const lockedChars = Math.floor(eased * targetWord.length);
+        let str = '';
+        for (let i = 0; i < targetWord.length; i++) {
+          if (targetWord[i] === ' ') str += ' ';
+          else if (i < lockedChars) str += targetWord[i];
+          else str += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }
+        bootScramble.textContent = str;
+
+        const logIdx = Math.min(bootLogs.length - 1, Math.floor(eased * bootLogs.length));
+        if (logIdx !== lastLogIdx) {
+          lastLogIdx = logIdx;
+          bootLog.textContent = bootLogs[logIdx];
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          bootScramble.textContent = targetWord;
+          bootPct.innerHTML = '100<small>%</small>';
+          bootBarFill.style.transform = 'scaleX(1)';
+          setTimeout(() => {
+            bootLoader.classList.add('split');
+            setTimeout(() => {
+              bootLoader.classList.add('done');
+            }, 1060);
+            resolve();
+          }, 150);
+        }
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* =========================================================
+     2. 3D PERSPECTIVE POPUP NAME BURST
+  ========================================================= */
+  const namePopupCard = document.getElementById('name-popup-card');
+  const namePopupRing1 = document.getElementById('name-popup-ring-1');
+  const namePopupRing2 = document.getElementById('name-popup-ring-2');
+
+  function triggerNamePopupBurst() {
+    if (prefersReducedMotion) return;
+
+    namePopupRing1.animate(
+      [
+        { opacity: 0.85, transform: 'scale3d(0.12, 0.12, 1)' },
+        { opacity: 0, transform: 'scale3d(2.15, 2.15, 1)' }
+      ],
+      { duration: 1250, easing: EXPO, fill: 'forwards' }
+    );
+
+    namePopupRing2.animate(
+      [
+        { opacity: 0.72, transform: 'scale3d(0.1, 0.1, 1) rotate3d(0, 0, 1, 0deg)' },
+        { opacity: 0, transform: 'scale3d(1.75, 1.75, 1) rotate3d(0, 0, 1, 90deg)' }
+      ],
+      { delay: 100, duration: 1200, easing: EXPO, fill: 'forwards' }
+    );
+
+    namePopupCard.animate(
+      [
+        { opacity: 0, transform: 'translate3d(0, 14px, -280px) scale3d(0.42, 0.42, 1) rotateX(22deg)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 16px) scale3d(1.04, 1.04, 1) rotateX(0deg)', offset: 0.34 },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0deg)', offset: 0.72 },
+        { opacity: 0, transform: 'translate3d(0, -10px, 120px) scale3d(1.14, 1.14, 1) rotateX(-5deg)', offset: 1 }
+      ],
+      { duration: 1750, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' }
+    );
+  }
+
+  /* ---------------------------------------------------------
+     Mounds Green-Edge Clean-up
+  --------------------------------------------------------- */
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function cleanMounds() {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = moundL.src;
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth || 1344;
+          c.height = img.naturalHeight || 752;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          const id = ctx.getImageData(0, 0, c.width, c.height);
+          const data = id.data;
+          for (let i = 0; i < data.length; i += 4) {
+            const a = data[i + 3];
+            if (a > 0) {
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const m = Math.max(r, b);
+              const d = (g - m) / 255;
+              if (d > 0) {
+                data[i + 3] = Math.round(a * (1 - smoothstep(0.10, 0.38, d)));
+                data[i + 1] = Math.min(g, Math.round(m * 0.96));
+              }
+            }
+          }
+          ctx.putImageData(id, 0, 0);
+          c.toBlob((blob) => {
+            if (!blob) return resolve();
+            const url = URL.createObjectURL(blob);
+            moundL.src = url;
+            moundR.src = url;
+            Promise.all([
+              moundL.decode().catch(() => {}),
+              moundR.decode().catch(() => {})
+            ]).then(resolve);
+          }, 'image/png');
+        } catch (_) {
+          resolve();
+        }
+      };
+      img.onerror = () => resolve();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Camera Clip Frame Cache
+  --------------------------------------------------------- */
+  const frameBlobs = [];
+  const bitmapCache = new Map();
+  let decodesInFlight = 0;
+  let cacheReady = false;
+
+  function ensureBitmap(idx, dir) {
+    if (idx < 0 || idx >= frameBlobs.length) return;
+    if (!bitmapCache.has(idx) && decodesInFlight < 4) {
+      decodesInFlight++;
+      createImageBitmap(frameBlobs[idx])
+        .then(bmp => bitmapCache.set(idx, bmp))
+        .catch(() => {})
+        .finally(() => { decodesInFlight--; });
+    }
+
+    if (bitmapCache.size > 24) {
+      for (const [k, bmp] of bitmapCache.entries()) {
+        if (Math.abs(k - idx) > 10) {
+          bmp.close();
+          bitmapCache.delete(k);
+        }
+      }
+    }
+
+    for (let step = 1; step <= 6; step++) {
+      const nextIdx = idx + dir * step;
+      if (nextIdx >= 0 && nextIdx < frameBlobs.length && !bitmapCache.has(nextIdx) && decodesInFlight < 4) {
+        decodesInFlight++;
+        createImageBitmap(frameBlobs[nextIdx])
+          .then(bmp => bitmapCache.set(nextIdx, bmp))
+          .catch(() => {})
+          .finally(() => { decodesInFlight--; });
+      }
+    }
+  }
+
+  function drawFrameAtProgress(p, dir = 1) {
+    if (!cacheReady || frameBlobs.length === 0) return;
+    const total = frameBlobs.length;
+    const target = Math.round(Math.max(0, Math.min(1, p)) * (total - 1));
+    ensureBitmap(target, dir);
+
+    let best = -1;
+    if (bitmapCache.has(target)) {
+      best = target;
+    } else {
+      for (let d = 1; d < total; d++) {
+        const back = target - dir * d;
+        if (bitmapCache.has(back)) { best = back; break; }
+        const fwd = target + dir * d;
+        if (bitmapCache.has(fwd)) { best = fwd; break; }
+      }
+    }
+
+    if (best !== -1) {
+      const bmp = bitmapCache.get(best);
+      camCtx.drawImage(bmp, 0, 0, camCanvas.width, camCanvas.height);
+    }
+  }
+
+  function buildCacheViaVideoElement() {
+    const vid = document.createElement('video');
+    vid.crossOrigin = 'anonymous';
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.preload = 'auto';
+    vid.src = VIDEO_URL;
+
+    const off = document.createElement('canvas');
+    off.width = 1280;
+    off.height = 720;
+    const octx = off.getContext('2d', { alpha: false });
+
+    vid.addEventListener('loadeddata', () => {
+      if ('requestVideoFrameCallback' in vid) {
+        const grab = () => {
+          if (vid.ended || frameBlobs.length >= 125) {
+            if (frameBlobs.length > 20) cacheReady = true;
+            return;
+          }
+          octx.drawImage(vid, 0, 0, 1280, 720);
+          off.toBlob(b => {
+            if (b) {
+              frameBlobs.push(b);
+              if (frameBlobs.length > 20) cacheReady = true;
+            }
+          }, 'image/jpeg', 0.86);
+          vid.requestVideoFrameCallback(grab);
+        };
+        vid.requestVideoFrameCallback(grab);
+        vid.play().catch(() => {});
+      }
+    });
+  }
+
+  async function initCameraFrameCache() {
+    if (prefersReducedMotion) return;
+    if (!('VideoDecoder' in window)) {
+      buildCacheViaVideoElement();
+      return;
+    }
+
+    try {
+      const res = await fetch(VIDEO_URL, { mode: 'cors' });
+      const buf = await res.arrayBuffer();
+      const view = new DataView(buf);
+
+      function findBox(start, end, type) {
+        let pos = start;
+        while (pos + 8 <= end) {
+          let size = view.getUint32(pos);
+          const name = String.fromCharCode(
+            view.getUint8(pos + 4),
+            view.getUint8(pos + 5),
+            view.getUint8(pos + 6),
+            view.getUint8(pos + 7)
+          );
+          let header = 8;
+          if (size === 1) {
+            size = Number(view.getBigUint64(pos + 8));
+            header = 16;
+          }
+          if (size < header) break;
+          if (name === type) return { start: pos + header, end: pos + size };
+          pos += size;
+        }
+        return null;
+      }
+
+      const moov = findBox(0, buf.byteLength, 'moov');
+      if (!moov) throw new Error('No moov');
+
+      let pos = moov.start;
+      let trak = null;
+      while (pos + 8 <= moov.end) {
+        const sz = view.getUint32(pos);
+        const nm = String.fromCharCode(view.getUint8(pos + 4), view.getUint8(pos + 5), view.getUint8(pos + 6), view.getUint8(pos + 7));
+        if (nm === 'trak') {
+          const mdia = findBox(pos + 8, pos + sz, 'mdia');
+          const hdlr = mdia && findBox(mdia.start, mdia.end, 'hdlr');
+          if (hdlr) {
+            const htype = String.fromCharCode(view.getUint8(hdlr.start + 8), view.getUint8(hdlr.start + 9), view.getUint8(hdlr.start + 10), view.getUint8(hdlr.start + 11));
+            if (htype === 'vide') { trak = { start: pos + 8, end: pos + sz }; break; }
+          }
+        }
+        pos += sz;
+      }
+      if (!trak) throw new Error('No vide trak');
+
+      const mdia = findBox(trak.start, trak.end, 'mdia');
+      const mdhd = findBox(mdia.start, mdia.end, 'mdhd');
+      const mdhdVer = view.getUint8(mdhd.start);
+      const timescale = mdhdVer === 1 ? view.getUint32(mdhd.start + 20) : view.getUint32(mdhd.start + 12);
+
+      const minf = findBox(mdia.start, mdia.end, 'minf');
+      const stbl = findBox(minf.start, minf.end, 'stbl');
+      const stsd = findBox(stbl.start, stbl.end, 'stsd');
+      const avc1 = findBox(stsd.start + 8, stsd.end, 'avc1');
+      const avcC = findBox(avc1.start + 78, avc1.end, 'avcC');
+      const desc = new Uint8Array(buf, avcC.start, avcC.end - avcC.start);
+      const codec = `avc1.${desc[1].toString(16).padStart(2, '0')}${desc[2].toString(16).padStart(2, '0')}${desc[3].toString(16).padStart(2, '0')}`;
+
+      const stsz = findBox(stbl.start, stbl.end, 'stsz');
+      const defaultSize = view.getUint32(stsz.start + 4);
+      const sampleCount = view.getUint32(stsz.start + 8);
+      const sizes = new Uint32Array(sampleCount);
+      for (let i = 0; i < sampleCount; i++) {
+        sizes[i] = defaultSize || view.getUint32(stsz.start + 12 + i * 4);
+      }
+
+      const stco = findBox(stbl.start, stbl.end, 'stco');
+      const co64 = !stco ? findBox(stbl.start, stbl.end, 'co64') : null;
+      const chunkBox = stco || co64;
+      const chunkCount = view.getUint32(chunkBox.start + 4);
+      const chunkOffsets = new Float64Array(chunkCount);
+      for (let i = 0; i < chunkCount; i++) {
+        chunkOffsets[i] = stco
+          ? view.getUint32(chunkBox.start + 8 + i * 4)
+          : Number(view.getBigUint64(chunkBox.start + 8 + i * 8));
+      }
+
+      const stsc = findBox(stbl.start, stbl.end, 'stsc');
+      const stscCount = view.getUint32(stsc.start + 4);
+      const stscEntries = [];
+      for (let i = 0; i < stscCount; i++) {
+        stscEntries.push({
+          firstChunk: view.getUint32(stsc.start + 8 + i * 12) - 1,
+          samplesPerChunk: view.getUint32(stsc.start + 12 + i * 12)
+        });
+      }
+
+      const stss = findBox(stbl.start, stbl.end, 'stss');
+      const keySamples = new Set();
+      if (stss) {
+        const kCount = view.getUint32(stss.start + 4);
+        for (let i = 0; i < kCount; i++) keySamples.add(view.getUint32(stss.start + 8 + i * 4) - 1);
+      } else {
+        keySamples.add(0);
+      }
+
+      const stts = findBox(stbl.start, stbl.end, 'stts');
+      const sttsCount = view.getUint32(stts.start + 4);
+      const dtsList = new Float64Array(sampleCount);
+      let curSample = 0, curTime = 0;
+      for (let i = 0; i < sttsCount; i++) {
+        const cnt = view.getUint32(stts.start + 8 + i * 8);
+        const delta = view.getUint32(stts.start + 12 + i * 8);
+        for (let j = 0; j < cnt && curSample < sampleCount; j++) {
+          dtsList[curSample++] = (curTime / timescale) * 1e6;
+          curTime += delta;
+        }
+      }
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = 1280;
+      offCanvas.height = 720;
+      const offCtx = offCanvas.getContext('2d', { alpha: false });
+      const rawEntries = [];
+
+      const decoder = new VideoDecoder({
+        output(frame) {
+          const ts = frame.timestamp;
+          offCtx.drawImage(frame, 0, 0, 1280, 720);
+          frame.close();
+          offCanvas.toBlob((blob) => {
+            if (blob) {
+              rawEntries.push({ ts, blob });
+              rawEntries.sort((a, b) => a.ts - b.ts);
+              frameBlobs.length = 0;
+              for (const e of rawEntries) frameBlobs.push(e.blob);
+              if (frameBlobs.length > 20) cacheReady = true;
+            }
+          }, 'image/jpeg', 0.86);
+        },
+        error() {}
+      });
+
+      decoder.configure({ codec, description: desc });
+
+      let sampleIdx = 0;
+      for (let c = 0; c < chunkCount && sampleIdx < sampleCount; c++) {
+        let spc = 1;
+        for (let e = 0; e < stscEntries.length; e++) {
+          if (c >= stscEntries[e].firstChunk) spc = stscEntries[e].samplesPerChunk;
+        }
+        let offset = chunkOffsets[c];
+        for (let s = 0; s < spc && sampleIdx < sampleCount; s++) {
+          const sz = sizes[sampleIdx];
+          const chunkData = new Uint8Array(buf, offset, sz);
+          decoder.decode(new EncodedVideoChunk({
+            type: keySamples.has(sampleIdx) ? 'key' : 'delta',
+            timestamp: Math.round(dtsList[sampleIdx]),
+            data: chunkData
+          }));
+          offset += sz;
+          sampleIdx++;
+        }
+      }
+
+      await decoder.flush();
+      decoder.close();
+    } catch (_) {
+      buildCacheViaVideoElement();
+    }
+  }
+
+  function runCamera(forward, delay, duration) {
+    if (!cacheReady || prefersReducedMotion) {
+      trackAnim(plateS2.animate(
+        [{ opacity: forward ? 0 : 1 }, { opacity: forward ? 1 : 0 }],
+        { delay, duration, easing: COUT, fill: 'both' }
+      ));
+      return;
+    }
+
+    setTimeout(() => {
+      stage.classList.add('cam-on');
+      const t0 = performance.now();
+      const dir = forward ? 1 : -1;
+
+      function tick(now) {
+        const x = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - x, 3);
+        const p = forward ? eased : 1 - eased;
+        drawFrameAtProgress(p, dir);
+
+        if (forward && x > 0.65) {
+          plateS2.style.opacity = ((x - 0.65) / 0.35).toFixed(3);
+        } else if (!forward && x < 0.35) {
+          plateS2.style.opacity = (1 - x / 0.35).toFixed(3);
+        }
+
+        if (x < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          plateS2.style.opacity = forward ? '1' : '0';
+          stage.classList.remove('cam-on');
+        }
+      }
+      requestAnimationFrame(tick);
+    }, delay);
+  }
+
+  /* ---------------------------------------------------------
+     Hero Load Sequence + Realistic Gravity-Settle Animation for "SHUBHDEEP"
+  --------------------------------------------------------- */
+  const navLinks = Array.from(document.querySelectorAll('#nav-list a, #nav-list button'));
+  const menuBtn = document.getElementById('menu-btn');
+  const heroBodySpan = document.querySelector('#hero-body span');
+  const videoCard = document.getElementById('video-card');
+  const glyphs = document.getElementById('glyphs');
+  const playTri = document.getElementById('play');
+  const capRows = [
+    document.getElementById('cap-mi-1'),
+    document.getElementById('cap-mi-2'),
+    document.getElementById('cap-mi-3'),
+    document.getElementById('cap-mi-4')
+  ];
+
+  function playHeroEntrance(baseOffset = 0, fullIntro = true) {
+    if (fullIntro) {
+      trackAnim(plateH1.animate(
+        [{ transform: 'scale3d(1.3, 1.3, 1)' }, { transform: 'scale3d(1, 1, 1)' }],
+        { delay: 0, duration: 1450, easing: QOUT, fill: 'both' }
+      ));
+
+      navLinks.forEach((el, idx) => {
+        trackAnim(el.animate(
+          [{ transform: 'translate3d(0, -110%, 0)', opacity: 0 }, { transform: 'translate3d(0, 0, 0)', opacity: 1 }],
+          { delay: 100 + idx * 75, duration: 380, easing: EXPO, fill: 'both' }
+        ));
+      });
+
+      trackAnim(menuBtn.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { delay: 520, duration: 240, easing: 'linear', fill: 'both' }
+      ));
+
+      trackAnim(glyphs.animate(
+        [{ opacity: 0, transform: 'translate3d(12px, 0, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+        { delay: 580, duration: 450, easing: EXPO, fill: 'both' }
+      ));
+    }
+
+    trackAnim(moundR.animate(
+      [{ transform: 'translate3d(45%, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }],
+      { delay: baseOffset + 0, duration: 1750, easing: QOUT, fill: 'both' }
+    ));
+
+    trackAnim(moundL.animate(
+      [{ transform: 'translate3d(-45%, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }],
+      { delay: baseOffset + 40, duration: 1750, easing: QOUT, fill: 'both' }
+    ));
+
+    heroCharSpans.forEach((charEl, idx) => {
+      trackAnim(charEl.animate(
+        [
+          { opacity: 0, transform: 'translate3d(0, 28px, -80px) rotateX(62deg) scale3d(0.75, 0.75, 1)' },
+          { opacity: 1, transform: 'translate3d(0, -3px, 10px) rotateX(-5deg) scale3d(1.03, 1.03, 1)', offset: 0.72 },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) rotateX(0deg) scale3d(1, 1, 1)', offset: 1 }
+        ],
+        { delay: baseOffset + 360 + idx * 18, duration: 680, easing: EXPO, fill: 'both' }
+      ));
+    });
+
+    trackAnim(heroTitleLine.animate(
+      [{ transform: 'scale3d(0, 1, 1)' }, { transform: 'scale3d(1, 1, 1)' }],
+      { delay: baseOffset + 600, duration: 920, easing: EXPO, fill: 'both' }
+    ));
+
+    trackAnim(heroBodySpan.animate(
+      [{ transform: 'translate3d(0, 100%, 0)', opacity: 0 }, { transform: 'translate3d(0, 0, 0)', opacity: 1 }],
+      { delay: baseOffset + 500, duration: 880, easing: EXPO, fill: 'both' }
+    ));
+
+    trackAnim(videoCard.animate(
+      [{ opacity: 0, transform: 'scale3d(0.92, 0.92, 1)' }, { opacity: 1, transform: 'scale3d(1, 1, 1)' }],
+      { delay: baseOffset + 580, duration: 420, easing: SPRING, fill: 'both' }
+    ));
+
+    trackAnim(playTri.animate(
+      [{ opacity: 0 }, { opacity: 1 }],
+      { delay: baseOffset + 960, duration: 250, easing: 'linear', fill: 'both' }
+    ));
+
+    // Realistic Smooth Monolith Rise & Subtle Inertia Settle for Bottom "SHUBHDEEP"
+    wordLetters.forEach((ltr, idx) => {
+      trackAnim(ltr.animate(
+        [
+          { opacity: 0, transform: 'translate3d(0, 88px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, -3px, 0)', offset: 0.78 },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)', offset: 1 }
+        ],
+        { delay: baseOffset + 540 + idx * 36, duration: 1080, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+      ));
+    });
+
+    const capDelays = [740, 860, 960, 1030];
+    capRows.forEach((row, idx) => {
+      trackAnim(row.animate(
+        [{ transform: 'translate3d(0, 105%, 0)' }, { transform: 'translate3d(0, 0, 0)' }],
+        { delay: baseOffset + capDelays[idx], duration: 380, easing: EXPO, fill: 'both' }
+      ));
+    });
+  }
+
+  let introStarted = false;
+  function startIntro() {
+    if (introStarted) return;
+    introStarted = true;
+    stage.classList.remove('pre');
+
+    if (prefersReducedMotion) {
+      stage.classList.add('rm');
+      locked = false;
+      return;
+    }
+
+    triggerNamePopupBurst();
+    playHeroEntrance(240, true);
+    setTimeout(() => {
+      locked = false;
+      initCameraFrameCache();
+    }, 1850);
+  }
+
+  Promise.all([
+    runBootSequence(),
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    plateH1.decode().catch(() => {}),
+    cleanMounds()
+  ]).then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(startIntro));
+  });
+
+  /* ---------------------------------------------------------
+     State Transitions (Hero <-> Section 2)
+  --------------------------------------------------------- */
+  const s2Title = document.getElementById('s2-title');
+  const s2Para = document.getElementById('s2-para');
+  const s2Arrow = document.getElementById('s2-arrow');
+  const card1 = document.getElementById('card-1');
+  const card2 = document.getElementById('card-2');
+  const card3 = document.getElementById('card-3');
+
+  function buildSection2Keyframes(forward) {
+    const H = window.innerHeight;
+    const frames = [];
+    for (let k = 0; k <= 54; k++) {
+      const t = (k / 54) * 1.8;
+      let f = t < 0.47 ? 1 - 1.506 * t : 0.293 * Math.exp(-(t - 0.47) / 0.232);
+      if (k === 54) f = 0;
+      const offsetFraction = forward ? f : 1 - f;
+      frames.push({
+        offset: k / 54,
+        transform: `translate3d(0, ${(offsetFraction * H).toFixed(2)}px, 0)`,
+        opacity: 1
+      });
+    }
+    return frames;
+  }
+
+  function goToSection2() {
+    if (locked || currentState === 1) return;
+    if (prefersReducedMotion) {
+      currentState = 1;
+      stage.classList.add('is-s2');
+      return;
+    }
+
+    locked = true;
+    currentState = 1;
+    commitAndClearAnims();
+
+    heroCharSpans.forEach((charEl, idx) => {
+      trackAnim(charEl.animate(
+        [
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+          { opacity: 0, transform: 'translate3d(0, -24px, 0)' }
+        ],
+        { delay: idx * 6, duration: 240, easing: CIN, fill: 'both' }
+      ));
+    });
+
+    trackAnim(heroTitleLine.animate(
+      [{ transform: 'scale3d(1, 1, 1)' }, { transform: 'scale3d(0, 1, 1)' }],
+      { delay: 0, duration: 240, easing: CIN, fill: 'both' }
+    ));
+
+    trackAnim(heroBodySpan.animate(
+      [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(0, 100%, 0)' }],
+      { delay: 50, duration: 250, easing: CIN, fill: 'both' }
+    ));
+
+    capRows.forEach((row, i) => {
+      trackAnim(row.animate(
+        [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(0, 100%, 0)' }],
+        { delay: i * 20, duration: 260, easing: CIN, fill: 'both' }
+      ));
+    });
+
+    trackAnim(videoCard.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { delay: 350, duration: 130, easing: 'linear', fill: 'both' }
+    ));
+
+    const fgBottom = fg.getBoundingClientRect().bottom;
+    const wordTop = bigWord.getBoundingClientRect().top;
+    const dropD = Math.max(220, fgBottom - wordTop + 16);
+
+    wordLetters.forEach((ltr, i) => {
+      trackAnim(ltr.animate(
+        [
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+          { opacity: 0, transform: `translate3d(0, ${dropD}px, 0)` }
+        ],
+        { delay: i * 38, duration: 440, easing: CIN, fill: 'both' }
+      ));
+    });
+
+    trackAnim(moundL.animate(
+      [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(-51%, 0, 0)' }],
+      { delay: 20, duration: 560, easing: CIN, fill: 'both' }
+    ));
+
+    trackAnim(moundR.animate(
+      [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(51%, 0, 0)' }],
+      { delay: 150, duration: 450, easing: CIN, fill: 'both' }
+    ));
+
+    const kfIn = buildSection2Keyframes(true);
+    const s2Items = [
+      { el: s2Title, lag: 0 },
+      { el: s2Para,  lag: 100 },
+      { el: s2Arrow, lag: 100 },
+      { el: card1,   lag: 0 },
+      { el: card2,   lag: 150 },
+      { el: card3,   lag: 300 }
+    ];
+    s2Items.forEach(({ el, lag }) => {
+      trackAnim(el.animate(kfIn, {
+        delay: 180 + lag,
+        duration: 1800,
+        easing: 'linear',
+        fill: 'both'
+      }));
+    });
+
+    runCamera(true, 550, 1700);
+
+    setTimeout(() => {
+      stage.classList.add('is-s2');
+      locked = false;
+    }, 2300);
+  }
+
+  function goToHero() {
+    if (locked || currentState === 0) return;
+    if (prefersReducedMotion) {
+      currentState = 0;
+      stage.classList.remove('is-s2');
+      return;
+    }
+
+    locked = true;
+    currentState = 0;
+    stage.classList.remove('is-s2');
+    commitAndClearAnims();
+
+    const kfOut = buildSection2Keyframes(false);
+    const s2OutItems = [
+      { el: s2Title, lag: 100 },
+      { el: s2Para,  lag: 0 },
+      { el: s2Arrow, lag: 0 },
+      { el: card1,   lag: 300 },
+      { el: card2,   lag: 150 },
+      { el: card3,   lag: 0 }
+    ];
+    s2OutItems.forEach(({ el, lag }) => {
+      trackAnim(el.animate(kfOut, {
+        delay: lag,
+        duration: 1800,
+        easing: 'linear',
+        fill: 'both'
+      }));
+    });
+
+    runCamera(false, 200, 1700);
+    playHeroEntrance(800, false);
+
+    setTimeout(() => {
+      locked = false;
+    }, 2300);
+  }
+
+  /* =========================================================
+     LIMITLESS — COMPLETE CHOREOGRAPHED NINJA CINEMATIC SEQUENCE
+     1. Visitor clicks real ninja hanging on the side wall
+     2. Zoom-in animation with glowing red eyes + dark shadow appears on screen
+     3. Ninja throws a ninja star (shuriken) straight at the screen
+     4. Premium tempered screen glass break effect + realistic glass shatter sound
+     5. Chat popup emerges from the cracked glass
+     6. After chat interaction finishes:
+        - Ninja throws a ninja star slowly upward into the air
+        - Takes out his katana sword from his back
+        - Strikes the airborne ninja star in mid-air
+        - Deflected star hits the upper text ("SHUBHDEEP CHHETRI — DATA SCIENCE & CYBERSECURITY")
+        - Text breaks letter-by-letter and drops slowly to the ground with realistic burning flames,
+          with some letters burning up mid-air before hitting the ground!
+  ========================================================= */
+  const limitlessAnchor = document.getElementById('limitless-anchor');
+  const limitlessStage = document.getElementById('limitless-stage');
+  const shadowEclipseVeil = document.getElementById('shadow-eclipse-veil');
+  const glassShatterOverlay = document.getElementById('glass-shatter-overlay');
+  const glassFlashBurst = document.getElementById('glass-flash-burst');
+  const ninjaSideWarrior = document.getElementById('ninja-side-warrior');
+  const ninjaLeftArm = document.getElementById('ninja-left-arm');
+  const ninjaSwordGroup = document.getElementById('ninja-sword-group');
+  const swordFlameTongues = Array.from(document.querySelectorAll('.sword-flame-tongue'));
+  const swordSlashOverlay = document.getElementById('sword-slash-overlay');
+  const redEyesOverlay = document.getElementById('red-eyes-overlay');
+  const redEyesBox = document.getElementById('red-eyes-box');
+  const ninjaAttitudeBubble = document.getElementById('ninja-attitude-bubble');
+  const ninjaAttitudeQuote = document.getElementById('ninja-attitude-quote');
+  const shurikenChatStar = document.getElementById('shuriken-chat-star');
+  const shurikenBladeBg = document.getElementById('shuriken-blade-bg');
+  const closeLimitlessBtn = document.getElementById('close-limitless-btn');
+  const thrownShuriken = document.getElementById('thrown-shuriken');
+  const shatterImpactFlash = document.getElementById('shatter-impact-flash');
+  const scMessages = document.getElementById('sc-messages');
+  const scForm = document.getElementById('sc-form');
+  const scInput = document.getElementById('sc-input');
+  const scChips = document.getElementById('sc-chips');
+
+  const ATTITUDE_QUOTES = [
+    '“Your display glass couldn’t stop my steel. Speak—what do you seek?”',
+    '“You met my crimson gaze in the shadow. State your business with Shubhdeep.”',
+    '“The glass is shattered. Ask your questions before I draw my katana.”',
+    '“I am LIMITLESS. Speak fast—my blade is waiting on my back.”'
+  ];
+
+  const WALL_SPOTS = ['wall-top-right', 'wall-top-left', 'wall-mid-right'];
+  let currentWallSpotIdx = 0;
+  let ninjaBusy = false;
+
+  function isLimitlessOpen() {
+    return (
+      limitlessStage.classList.contains('active') ||
+      shurikenChatStar.classList.contains('open') ||
+      redEyesOverlay.classList.contains('active')
+    );
+  }
+
+  function addChatMessage(text, sender = 'bot') {
+    const div = document.createElement('div');
+    div.className = `sc-msg ${sender}`;
+    div.textContent = text;
+    scMessages.appendChild(div);
+    scMessages.scrollTop = scMessages.scrollHeight;
+  }
+
+  function getLimitlessReply(raw) {
+    const q = raw.toLowerCase();
+    if (q.includes('who') || q.includes('shubhdeep') || q.includes('about')) {
+      return 'I guard the digital shadow of Shubhdeep Chhetri — a 1st Year Data Science & Cybersecurity student at Inspiria Knowledge Campus, Siliguri, Darjeeling.';
+    }
+    if (q.includes('skill') || q.includes('tech') || q.includes('stack') || q.includes('python') || q.includes('cyber')) {
+      return 'Shubhdeep sharpens blades in Python, Statistical Data Modeling, Linux Systems, Network Packet Analysis, SQL, and Zero-Trust Defensive Security.';
+    }
+    if (q.includes('college') || q.includes('campus') || q.includes('inspiria') || q.includes('where') || q.includes('location')) {
+      return 'He trains at Inspiria Knowledge Campus in Siliguri, Darjeeling, West Bengal — blending data intelligence with cyber defense.';
+    }
+    if (q.includes('contact') || q.includes('email') || q.includes('github') || q.includes('linkedin') || q.includes('hire')) {
+      return 'Strike direct via email at shubhdeep.c.1926@inspiria.edu.in, or inspect his repositories on GitHub (@chhetrishubhdeep-create) and LinkedIn.';
+    }
+    if (q.includes('limitless') || q.includes('ninja') || q.includes('name')) {
+      return 'I am LIMITLESS — forged from blue-black chakra and shadow steel. Ask me about Shubhdeep’s skills, campus, projects, or contact channels.';
+    }
+    return 'Interesting strike. Ask me about Shubhdeep’s Data Science & Cybersecurity skills, Inspiria Knowledge Campus, GitHub projects, or how to contact him.';
+  }
+
+  /* Spawn Rising Flame Tongues + Glowing Ember & Ash Particles */
+  function spawnRealisticFireAndAsh(x, y, count = 6, withFlame = true) {
+    if (withFlame) {
+      const f = document.createElement('div');
+      f.className = 'flame-wisp';
+      const fw = 12 + Math.random() * 14;
+      const fh = 18 + Math.random() * 22;
+      f.style.width = `${fw}px`;
+      f.style.height = `${fh}px`;
+      f.style.left = `${x - fw * 0.5 + (Math.random() * 10 - 5)}px`;
+      f.style.top = `${y - fh * 0.6}px`;
+      document.body.appendChild(f);
+
+      f.animate(
+        [
+          { opacity: 0.95, transform: 'translate3d(0, 0, 0) scale(0.7) rotate(-6deg)' },
+          { opacity: 0.85, transform: `translate3d(${(Math.random() - 0.5) * 18}px, -28px, 0) scale(1.25) rotate(8deg)`, offset: 0.45 },
+          { opacity: 0, transform: `translate3d(${(Math.random() - 0.5) * 28}px, -62px, 0) scale(0.25) rotate(-4deg)` }
+        ],
+        { duration: 680 + Math.random() * 420, easing: 'ease-out', fill: 'forwards' }
+      ).onfinish = () => f.remove();
+    }
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'ash-particle';
+      const size = 2.5 + Math.random() * 4.5;
+      const isEmber = Math.random() > 0.38;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${x + (Math.random() * 16 - 8)}px`;
+      p.style.top = `${y + (Math.random() * 10 - 5)}px`;
+      p.style.background = isEmber ? (Math.random() > 0.45 ? '#F97316' : '#FDE047') : '#3F3F46';
+      if (isEmber) {
+        p.style.boxShadow = '0 0 8px #F97316, 0 0 16px #EF4444';
+      }
+      document.body.appendChild(p);
+
+      const driftX = (Math.random() - 0.5) * 72;
+      const riseY = -(40 + Math.random() * 95);
+      p.animate(
+        [
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+          { opacity: 0.88, transform: `translate3d(${driftX * 0.5}px, ${riseY * 0.5}px, 0) scale(1.25)`, offset: 0.5 },
+          { opacity: 0, transform: `translate3d(${driftX}px, ${riseY}px, 0) scale(0.2)` }
+        ],
+        {
+          duration: 1150 + Math.random() * 950,
+          easing: 'ease-out',
+          fill: 'forwards'
+        }
+      ).onfinish = () => p.remove();
+    }
+  }
+
+  /* =========================================================
+     STEP 1 -> 5: SUMMON NINJA ON CLICK
+     - Zoom-in + Glowing Red Eyes + Dark Shadow
+     - Ninja Throws Shuriken at Screen -> Glass Shatters with Sound
+     - Chat Popup Opens
+  ========================================================= */
+  function summonLimitlessNinja() {
+    if (ninjaBusy || isLimitlessOpen()) return;
+    ninjaBusy = true;
+
+    // Ensure katana starts sheathed on the ninja's back
+    ninjaSwordGroup.style.transform = 'rotate(96deg)';
+
+    limitlessAnchor.classList.add('hidden-shadow');
+    playNinjaDropSound();
+
+    const quote = ATTITUDE_QUOTES[Math.floor(Math.random() * ATTITUDE_QUOTES.length)];
+    ninjaAttitudeQuote.textContent = quote;
+
+    // 1. Dark Shadow Eclipse Spreads Across Screen + Zoom-In with Glowing Red Eyes
+    shadowEclipseVeil.classList.add('active');
+    shadowEclipseVeil.animate(
+      [
+        { opacity: 0 },
+        { opacity: 0.96, offset: 0.25 },
+        { opacity: 0.72, offset: 1 }
+      ],
+      { duration: 1550, easing: 'ease-out', fill: 'forwards' }
+    );
+
+    playRedEyeZoomSound();
+    redEyesOverlay.classList.add('active');
+    redEyesOverlay.animate(
+      [
+        { opacity: 0 },
+        { opacity: 1, offset: 0.16 },
+        { opacity: 1, offset: 0.78 },
+        { opacity: 0, offset: 1 }
+      ],
+      { duration: 1250, easing: 'ease-in-out', fill: 'forwards' }
+    ).onfinish = () => {
+      redEyesOverlay.classList.remove('active');
+    };
+
+    redEyesBox.animate(
+      [
+        { transform: 'scale3d(0.26, 0.26, 1)', opacity: 0 },
+        { transform: 'scale3d(1.16, 1.16, 1)', opacity: 1, offset: 0.45 },
+        { transform: 'scale3d(1.3, 1.3, 1)', opacity: 1, offset: 0.8 },
+        { transform: 'scale3d(2.35, 2.35, 1)', opacity: 0, offset: 1 }
+      ],
+      { duration: 1250, easing: EXPO, fill: 'forwards' }
+    );
+
+    // 2. Ninja Emerges from the Shadow & Throws a Ninja Star at the Screen!
+    setTimeout(() => {
+      limitlessStage.classList.add('active');
+
+      ninjaSideWarrior.animate(
+        [
+          { opacity: 0, transform: 'translate3d(40px, -45vh, 0) scale3d(0.86, 1.12, 1)' },
+          { opacity: 1, transform: 'translate3d(0, 10px, 0) scale3d(1.04, 0.96, 1)', offset: 0.64 },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)', offset: 1 }
+        ],
+        { duration: 560, easing: EXPO, fill: 'forwards' }
+      );
+
+      // Throwing Arm Flick
+      ninjaLeftArm.animate(
+        [
+          { transform: 'rotate(0deg)' },
+          { transform: 'rotate(-58deg)', offset: 0.45 },
+          { transform: 'rotate(24deg)', offset: 0.8 },
+          { transform: 'rotate(0deg)', offset: 1 }
+        ],
+        { delay: 220, duration: 480, easing: EXPO }
+      );
+
+      // Shuriken Flies Toward the Viewer's Screen (Zooming Larger as it Hits the Glass!)
+      const startX = window.innerWidth * 0.82;
+      const startY = window.innerHeight * 0.48;
+      const screenCrackX = window.innerWidth * 0.34;
+      const screenCrackY = window.innerHeight * 0.5;
+
+      thrownShuriken.style.left = '0px';
+      thrownShuriken.style.top = '0px';
+      thrownShuriken.animate(
+        [
+          { opacity: 1, transform: `translate3d(${startX - 36}px, ${startY - 36}px, 0) scale3d(0.55, 0.55, 1) rotate3d(0, 0, 1, 0deg)` },
+          { opacity: 1, transform: `translate3d(${screenCrackX - 36}px, ${screenCrackY - 36}px, 0) scale3d(2.35, 2.35, 1) rotate3d(0, 0, 1, 1080deg)`, offset: 0.86 },
+          { opacity: 0, transform: `translate3d(${screenCrackX - 36}px, ${screenCrackY - 36}px, 0) scale3d(2.6, 2.6, 1) rotate3d(0, 0, 1, 1260deg)`, offset: 1 }
+        ],
+        { delay: 320, duration: 420, easing: 'cubic-bezier(.12, .85, .28, 1)', fill: 'forwards' }
+      );
+    }, 1020);
+
+    // 3. Upon Screen Impact (1680ms): Premium Glass Shatter Effect + Sound + Screen Tremor!
+    setTimeout(() => {
+      playRealisticGlassShatterSound();
+
+      glassFlashBurst.animate(
+        [
+          { opacity: 0.95, transform: 'scale3d(0.75, 0.75, 1)' },
+          { opacity: 0, transform: 'scale3d(1.35, 1.35, 1)' }
+        ],
+        { duration: 460, easing: EXPO, fill: 'forwards' }
+      );
+
+      glassShatterOverlay.classList.add('active');
+      glassShatterOverlay.animate(
+        [
+          { opacity: 0, transform: 'scale3d(0.96, 0.96, 1)' },
+          { opacity: 1, transform: 'scale3d(1, 1, 1)' }
+        ],
+        { duration: 240, easing: EXPO, fill: 'forwards' }
+      );
+
+      // Sharp Screen Impact Shake
+      stage.animate(
+        [
+          { transform: 'translate3d(0, 0, 0)' },
+          { transform: 'translate3d(-9px, 6px, 0)' },
+          { transform: 'translate3d(9px, -5px, 0)' },
+          { transform: 'translate3d(-6px, -4px, 0)' },
+          { transform: 'translate3d(6px, 4px, 0)' },
+          { transform: 'translate3d(0, 0, 0)' }
+        ],
+        { duration: 380, easing: 'ease-out' }
+      );
+    }, 1680);
+
+    // 4. Chat Popup Emerges Through the Shattered Glass + Attitude Bubble Appears
+    setTimeout(() => {
+      ninjaAttitudeBubble.animate(
+        [
+          { opacity: 0, transform: 'translate3d(18px, 0, 0) scale3d(0.9, 0.9, 1)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' }
+        ],
+        { duration: 420, easing: SPRING, fill: 'forwards' }
+      );
+
+      playShurikenRingSound();
+      shurikenChatStar.classList.add('open');
+      shurikenBladeBg.classList.remove('spinning-idle');
+
+      shurikenChatStar.animate(
+        [
+          { opacity: 0, transform: 'translate3d(60px, 0px, -380px) scale3d(0.08, 0.08, 1) rotate3d(0, 0, 1, -540deg)' },
+          { opacity: 1, transform: 'translate3d(0, -6px, 20px) scale3d(1.03, 1.03, 1) rotate3d(0, 0, 1, 8deg)', offset: 0.76 },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotate3d(0, 0, 1, 0deg)', offset: 1 }
+        ],
+        { duration: 720, easing: EXPO, fill: 'forwards' }
+      ).onfinish = () => {
+        shurikenBladeBg.classList.add('spinning-idle');
+        if (scMessages.children.length === 0) {
+          addChatMessage('LIMITLESS online. What is it? Ask about Shubhdeep Chhetri — Data Science, Cybersecurity, or Projects.', 'bot');
+        }
+        scInput.focus();
+        ninjaBusy = false;
+      };
+    }, 1920);
+  }
+
+  /* =========================================================
+     STEP 6: FINALE CHOREOGRAPHY WHEN CHAT INTERACTION FINISHES
+     - Ninja tosses a ninja star SLOWLY UPWARD
+     - Draws his katana sword from his back
+     - Strikes the spinning star mid-air
+     - Deflected star hits the upper text ("SHUBHDEEP CHHETRI — DATA SCIENCE & CYBERSECURITY")
+     - Text breaks one by one and drops slowly on the ground with realistic
+       burning flames, and some letters burn completely mid-air before hitting ground!
+  ========================================================= */
+  function executeSlowUpwardTossKatanaDeflectAndBurn() {
+    if (prefersReducedMotion) return;
+
+    if (currentState !== 0) {
+      currentState = 0;
+      stage.classList.remove('is-s2');
+      plateS2.style.opacity = '0';
+    }
+
+    const titleRect = heroTitleEl.getBoundingClientRect();
+    const ninjaHandX = window.innerWidth * 0.84;
+    const ninjaHandY = window.innerHeight * 0.56;
+    const apexX = window.innerWidth * 0.76;
+    const apexY = window.innerHeight * 0.25;
+    const hitX = titleRect.left + Math.min(titleRect.width * 0.34, 240);
+    const hitY = titleRect.top + titleRect.height * 0.5;
+
+    // PHASE A (0ms -> 850ms): Ninja Throws Ninja Star SLOWLY UPWARD
+    ninjaLeftArm.animate(
+      [
+        { transform: 'rotate(0deg)' },
+        { transform: 'rotate(28deg)', offset: 0.3 },
+        { transform: 'rotate(-75deg)', offset: 0.78 },
+        { transform: 'rotate(0deg)', offset: 1 }
+      ],
+      { duration: 880, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+    );
+
+    thrownShuriken.style.left = '0px';
+    thrownShuriken.style.top = '0px';
+    thrownShuriken.animate(
+      [
+        { opacity: 1, transform: `translate3d(${ninjaHandX - 36}px, ${ninjaHandY - 36}px, 0) scale3d(0.95, 0.95, 1) rotate3d(0, 0, 1, 0deg)` },
+        { opacity: 1, transform: `translate3d(${apexX - 36}px, ${apexY - 36}px, 0) scale3d(1.18, 1.18, 1) rotate3d(0, 0, 1, 540deg)`, offset: 0.62 },
+        { opacity: 1, transform: `translate3d(${hitX - 36}px, ${hitY - 36}px, 0) scale3d(1.05, 1.05, 1) rotate3d(0, 0, 1, 1620deg)`, offset: 0.92 },
+        { opacity: 0, transform: `translate3d(${hitX + 40}px, ${hitY - 50}px, 0) scale3d(0.3, 0.3, 1) rotate3d(0, 0, 1, 1980deg)`, offset: 1 }
+      ],
+      { duration: 1320, easing: 'cubic-bezier(.33, 0, .2, 1)', fill: 'forwards' }
+    );
+
+    // PHASE B (460ms -> 1180ms): Ninja Takes Out His Sword From His Back & Strikes the Rising Star!
+    setTimeout(() => {
+      playKatanaDeflectAndFireSound();
+
+      // Ignite Katana Flames
+      swordFlameTongues.forEach((flame) => {
+        flame.animate(
+          [
+            { opacity: 0, transform: 'scale(0.8)' },
+            { opacity: 1, transform: 'scale(1.22)', offset: 0.38 },
+            { opacity: 0.92, transform: 'scale(1.08)', offset: 0.78 },
+            { opacity: 0, transform: 'scale(0.7)' }
+          ],
+          { duration: 760, easing: EXPO, fill: 'forwards' }
+        );
+      });
+
+      // Unsheathe from Back (96deg) -> High Strike Ready (-22deg) -> Powerful Slash Through Star (-74deg)
+      ninjaSwordGroup.animate(
+        [
+          { transform: 'rotate(96deg)' },
+          { transform: 'rotate(-18deg)', offset: 0.42 },
+          { transform: 'rotate(-76deg)', offset: 0.72 },
+          { transform: 'rotate(96deg)', offset: 1 }
+        ],
+        { duration: 860, easing: EXPO, fill: 'forwards' }
+      );
+
+      // Blazing Flame Slash Arc at the Moment Sword Hits the Airborne Star (780ms)
+      swordSlashOverlay.animate(
+        [
+          { opacity: 0, transform: 'scale3d(0.75, 0.75, 1)' },
+          { opacity: 0.96, transform: 'scale3d(1.05, 1.05, 1)', offset: 0.34 },
+          { opacity: 0, transform: 'scale3d(1.12, 1.12, 1)', offset: 1 }
+        ],
+        { delay: 300, duration: 540, easing: EXPO, fill: 'forwards' }
+      );
+
+      // Sparks & Flame Burst at Mid-Air Deflection Point!
+      setTimeout(() => {
+        spawnRealisticFireAndAsh(apexX, apexY, 12, true);
+      }, 340);
+    }, 460);
+
+    // PHASE C (1200ms): Deflected Star Hits Upper Text -> Breaks One by One & Drops Slowly with Realistic Fire & Mid-Air Burn!
+    setTimeout(() => {
+      // Subtle Screen Impact Vibration
+      stage.animate(
+        [
+          { transform: 'translate3d(0, 0, 0)' },
+          { transform: 'translate3d(-7px, 5px, 0)' },
+          { transform: 'translate3d(7px, -4px, 0)' },
+          { transform: 'translate3d(-5px, -3px, 0)' },
+          { transform: 'translate3d(5px, 4px, 0)' },
+          { transform: 'translate3d(0, 0, 0)' }
+        ],
+        { duration: 420, easing: 'ease-out' }
+      );
+
+      shatterImpactFlash.style.left = `${hitX - 36}px`;
+      shatterImpactFlash.style.top = `${hitY - 36}px`;
+      shatterImpactFlash.animate(
+        [
+          { opacity: 1, transform: 'scale3d(0.25, 0.25, 1)' },
+          { opacity: 0, transform: 'scale3d(3.6, 3.6, 1)' }
+        ],
+        { duration: 580, easing: EXPO, fill: 'forwards' }
+      );
+
+      heroTitleLine.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) rotateZ(0deg)', opacity: 1 },
+          { transform: `translate3d(0, ${window.innerHeight - titleRect.bottom - 20}px, 0) rotateZ(4.5deg)`, opacity: 0.3 }
+        ],
+        { duration: 2400, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'forwards' }
+      );
+
+      const floorY = window.innerHeight - 24;
+
+      heroCharSpans.forEach((charEl, idx) => {
+        const rect = charEl.getBoundingClientRect();
+        const dropDist = Math.max(200, floorY - rect.bottom);
+        const scatterX = ((idx % 7) - 3) * 14 + (Math.random() * 18 - 9);
+        const tumbleRot = ((idx % 2 === 0 ? 1 : -1) * (50 + (idx * 17) % 105));
+        // Break ONE BY ONE in a cascading chain reaction
+        const oneByOneDelay = idx * 42;
+        // ~35% of the letters burn up & disintegrate in mid-air before reaching the ground!
+        const burnsUpMidAir = (idx % 3 === 1);
+
+        // Step 1: Letter breaks loose & ignites in intense flame
+        setTimeout(() => {
+          charEl.classList.add('ignited-letter');
+          spawnRealisticFireAndAsh(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 5, true);
+        }, oneByOneDelay);
+
+        if (burnsUpMidAir) {
+          // Mid-air intense fire flare & disintegration at 48% of the fall
+          const midX = rect.left + scatterX * 0.52;
+          const midY = rect.top + dropDist * 0.48;
+
+          setTimeout(() => {
+            charEl.classList.remove('ignited-letter');
+            charEl.classList.add('midair-burning');
+            spawnRealisticFireAndAsh(midX, midY, 10, true);
+          }, oneByOneDelay + 950);
+
+          charEl.animate(
+            [
+              { transform: 'translate3d(0, 0, 0) rotateZ(0deg) scale(1)', opacity: 1 },
+              { transform: `translate3d(${scatterX * 0.22}px, -14px, 16px) rotateZ(${tumbleRot * 0.2}deg) scale(1.12)`, opacity: 1, offset: 0.08 },
+              { transform: `translate3d(${scatterX * 0.52}px, ${dropDist * 0.48}px, 0) rotateZ(${tumbleRot * 0.65}deg) scale(1.22)`, opacity: 0.95, offset: 0.42 },
+              { transform: `translate3d(${scatterX * 0.68}px, ${dropDist * 0.64}px, 0) rotateZ(${tumbleRot * 0.9}deg) scale(0.2)`, opacity: 0, offset: 0.56 },
+              { transform: `translate3d(${scatterX * 0.68}px, ${dropDist * 0.64}px, 0) scale(0)`, opacity: 0, offset: 0.88 },
+              { transform: 'translate3d(0, 0, 0) rotateZ(0deg) scale(1)', opacity: 1, offset: 1 }
+            ],
+            {
+              delay: oneByOneDelay,
+              duration: 4300,
+              easing: 'cubic-bezier(.25, .46, .45, .94)',
+              fill: 'forwards'
+            }
+          ).onfinish = () => {
+            charEl.classList.remove('ignited-letter', 'midair-burning', 'charred-ash');
+          };
+        } else {
+          // Letter falls slowly all the way to the ground with burning embers, then smolders as charred ash
+          setTimeout(() => {
+            charEl.classList.remove('ignited-letter');
+            charEl.classList.add('midair-burning');
+            spawnRealisticFireAndAsh(rect.left + scatterX * 0.5, rect.top + dropDist * 0.5, 4, true);
+          }, oneByOneDelay + 950);
+
+          setTimeout(() => {
+            charEl.classList.remove('midair-burning');
+            charEl.classList.add('charred-ash');
+            spawnRealisticFireAndAsh(rect.left + scatterX, floorY - 6, 7, true);
+          }, oneByOneDelay + 2150);
+
+          charEl.animate(
+            [
+              { transform: 'translate3d(0, 0, 0) rotateZ(0deg)', opacity: 1 },
+              { transform: `translate3d(${scatterX * 0.22}px, -16px, 20px) rotateZ(${tumbleRot * 0.2}deg)`, opacity: 1, offset: 0.08 },
+              { transform: `translate3d(${scatterX}px, ${dropDist}px, 0) rotateZ(${tumbleRot}deg)`, opacity: 0.94, offset: 0.56 },
+              { transform: `translate3d(${scatterX * 1.06}px, ${dropDist - 10}px, 0) rotateZ(${tumbleRot * 1.05}deg)`, opacity: 0.88, offset: 0.64 },
+              { transform: `translate3d(${scatterX * 1.1}px, ${dropDist}px, 0) rotateZ(${tumbleRot * 1.08}deg)`, opacity: 0.8, offset: 0.86 },
+              { transform: 'translate3d(0, 0, 0) rotateZ(0deg)', opacity: 1, offset: 1 }
+            ],
+            {
+              delay: oneByOneDelay,
+              duration: 4300,
+              easing: 'cubic-bezier(.25, .46, .45, .94)',
+              fill: 'forwards'
+            }
+          ).onfinish = () => {
+            charEl.classList.remove('ignited-letter', 'midair-burning', 'charred-ash');
+          };
+        }
+      });
+
+      // Restore Underline smoothly after letters reform
+      setTimeout(() => {
+        heroTitleLine.animate(
+          [
+            { transform: 'scale3d(0, 1, 1)', opacity: 0 },
+            { transform: 'scale3d(1, 1, 1)', opacity: 1 }
+          ],
+          { duration: 680, easing: EXPO, fill: 'forwards' }
+        );
+      }, 4650);
+    }, 1200);
+  }
+
+  function dismissLimitlessNinja() {
+    if (ninjaBusy || !isLimitlessOpen()) return;
+    ninjaBusy = true;
+
+    shurikenBladeBg.classList.remove('spinning-idle');
+
+    // 1. Zoom-out Shuriken Chat Portal & Fade Cracked Glass Overlay
+    shurikenChatStar.animate(
+      [
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotate3d(0, 0, 1, 0deg)' },
+        { opacity: 0, transform: 'translate3d(180px, 80px, -440px) scale3d(0.05, 0.05, 1) rotate3d(0, 0, 1, 720deg)' }
+      ],
+      { duration: 420, easing: CIN, fill: 'forwards' }
+    ).onfinish = () => {
+      shurikenChatStar.classList.remove('open');
+
+      // 2. Execute Slow Upward Shuriken Toss -> Katana Draw & Strike -> Upper Text Burn & Drop!
+      executeSlowUpwardTossKatanaDeflectAndBurn();
+    };
+
+    glassShatterOverlay.animate(
+      [
+        { opacity: 1 },
+        { opacity: 0 }
+      ],
+      { delay: 200, duration: 520, easing: 'ease-out', fill: 'forwards' }
+    ).onfinish = () => {
+      glassShatterOverlay.classList.remove('active');
+    };
+
+    shadowEclipseVeil.animate(
+      [
+        { opacity: 0.72 },
+        { opacity: 0 }
+      ],
+      { delay: 900, duration: 600, easing: 'ease-out', fill: 'forwards' }
+    ).onfinish = () => {
+      shadowEclipseVeil.classList.remove('active');
+    };
+
+    // 3. After Deflect Strike, Ninja Vanishes Back into the Shadows on the Side Wall
+    ninjaAttitudeBubble.animate(
+      [
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' },
+        { opacity: 0, transform: 'translate3d(18px, 0, 0) scale3d(0.85, 0.85, 1)' }
+      ],
+      { delay: 1350, duration: 280, easing: CIN, fill: 'forwards' }
+    );
+
+    ninjaSideWarrior.animate(
+      [
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' },
+        { opacity: 0, transform: 'translate3d(34px, -45px, 0) scale3d(1.14, 0.86, 1)' }
+      ],
+      { delay: 1480, duration: 440, easing: CIN, fill: 'forwards' }
+    ).onfinish = () => {
+      limitlessStage.classList.remove('active');
+
+      limitlessAnchor.classList.remove(WALL_SPOTS[currentWallSpotIdx]);
+      currentWallSpotIdx = (currentWallSpotIdx + 1) % WALL_SPOTS.length;
+      limitlessAnchor.classList.add(WALL_SPOTS[currentWallSpotIdx]);
+
+      setTimeout(() => {
+        limitlessAnchor.classList.remove('hidden-shadow');
+        ninjaBusy = false;
+      }, 240);
+    };
+  }
+
+  limitlessAnchor.addEventListener('click', summonLimitlessNinja);
+  closeLimitlessBtn.addEventListener('click', dismissLimitlessNinja);
+
+  scChips.addEventListener('click', (e) => {
+    const chip = e.target.closest('.sc-chip');
+    if (!chip) return;
+    const text = chip.getAttribute('data-q');
+    addChatMessage(text, 'user');
+    setTimeout(() => {
+      addChatMessage(getLimitlessReply(text), 'bot');
+    }, 260);
+  });
+
+  scForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = scInput.value.trim();
+    if (!val) return;
+    addChatMessage(val, 'user');
+    scInput.value = '';
+    setTimeout(() => {
+      addChatMessage(getLimitlessReply(val), 'bot');
+    }, 280);
+  });
+
+  /* ---------------------------------------------------------
+     Input Listeners
+  --------------------------------------------------------- */
+  const contactModal = document.getElementById('contact-modal');
+  const isModalOpen = () => contactModal.classList.contains('open');
+
+  window.addEventListener('wheel', (e) => {
+    if (isModalOpen() || isLimitlessOpen()) return;
+    e.preventDefault();
+    if (Math.abs(e.deltaY) > 4) {
+      if (e.deltaY > 0) goToSection2();
+      else goToHero();
+    }
+  }, { passive: false });
+
+  let touchStartY = 0;
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 0) touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (isModalOpen() || isLimitlessOpen()) return;
+    e.preventDefault();
+    if (e.touches.length > 0) {
+      const dy = touchStartY - e.touches[0].clientY;
+      if (Math.abs(dy) > 30) {
+        if (dy > 0) goToSection2();
+        else goToHero();
+      }
+    }
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (isLimitlessOpen()) {
+        dismissLimitlessNinja();
+        return;
+      }
+      if (isModalOpen()) {
+        contactModal.classList.remove('open');
+        return;
+      }
+    }
+    if (isModalOpen() || isLimitlessOpen()) return;
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
+      e.preventDefault();
+      goToSection2();
+    } else if (['ArrowUp', 'PageUp'].includes(e.key)) {
+      e.preventDefault();
+      goToHero();
+    }
+  });
+
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = btn.getAttribute('data-go');
+      if (target === '1') goToSection2();
+      else goToHero();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Contact Modal Controls
+  --------------------------------------------------------- */
+  const closeModalBtn = document.getElementById('close-modal');
+  const copyEmailBtn = document.getElementById('copy-email');
+  const contactForm = document.getElementById('contact-form');
+  const cbStatus = document.getElementById('cb-status');
+
+  document.querySelectorAll('[data-open-contact]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      contactModal.classList.add('open');
+    });
+  });
+
+  closeModalBtn.addEventListener('click', () => {
+    contactModal.classList.remove('open');
+  });
+
+  contactModal.addEventListener('click', (e) => {
+    if (e.target === contactModal) contactModal.classList.remove('open');
+  });
+
+  copyEmailBtn.addEventListener('click', () => {
+    navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => {
+      copyEmailBtn.textContent = 'Copied to Clipboard ✓';
+      setTimeout(() => {
+        copyEmailBtn.textContent = 'Copy Email Address';
+      }, 2200);
+    });
+  });
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const subject = document.getElementById('f-subject').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+
+    cbStatus.textContent = `Opening email draft to ${CONTACT_EMAIL}...`;
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject + ' — ' + name)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${msg}`)}`;
+    window.location.href = mailto;
+    setTimeout(() => {
+      contactForm.reset();
+      cbStatus.textContent = 'Message prepared for Shubhdeep Chhetri!';
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>
